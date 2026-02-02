@@ -109,7 +109,7 @@ html, body {
 .build-sign {
   position: absolute;
   left: 16px;
-  top: 86px;
+  top: 118px;
   z-index: 1;
   padding: 6px 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+AO_DIR="$ROOT_DIR/agent-office"
+SHOT_DIR="$AO_DIR/assets/screenshots"
+
+# Only run if Agent Office files changed (fast path)
+if ! git diff --cached --name-only | grep -q '^agent-office/'; then
+  exit 0
+fi
+
+mkdir -p "$SHOT_DIR"
+
+# Try to (re)start systemd user services if available (best-effort)
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user start agent-office-server.service >/dev/null 2>&1 || true
+  systemctl --user start agent-office-collector.service >/dev/null 2>&1 || true
+fi
+
+# Capture screenshot (best-effort; do not block commit if it fails)
+URL="http://127.0.0.1:8787/"
+OUT="$SHOT_DIR/precommit-latest.png"
+
+if command -v playwright >/dev/null 2>&1; then
+  playwright screenshot --browser chromium --wait-for-timeout 600 "$URL" "$OUT" >/dev/null 2>&1 || true
+fi
+
+# Add screenshot if created/updated
+if [ -f "$OUT" ]; then
+  git add "$OUT" || true
+fi
+
+exit 0
