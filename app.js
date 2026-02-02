@@ -18,6 +18,8 @@ const modalText = document.getElementById('jrpg-text');
 const modalClose = document.getElementById('jrpg-close');
 const modalLink = document.getElementById('jrpg-link');
 
+const buildSign = document.getElementById('build-sign');
+
 const wbModel = document.getElementById('wb-model');
 const wbThinking = document.getElementById('wb-thinking');
 const wbContext = document.getElementById('wb-context');
@@ -433,6 +435,12 @@ function render(data) {
       location.reload();
       return;
     }
+  }
+
+  // show current build id on wall sign
+  if (buildSign) {
+    buildSign.textContent = buildId ? `build ${buildId}` : 'build —';
+    buildSign.title = buildId ? `Agent Office build ${buildId}` : 'Agent Office build';
   }
 
   const agents = data.agents || [];
