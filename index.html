@@ -53,7 +53,7 @@
       <div class="desk d4"></div>
 
       <!-- inbox desk -->
-      <div class="inbox-desk">
+      <div class="inbox-desk" id="inbox-desk">
         <div class="inbox-sign">INBOX</div>
         <div class="inbox-tray">
           <div class="tray-paper"></div>
@@ -70,13 +70,23 @@
       <div id="agents-layer"></div>
     </div>
 
-    <div id="inbox-panel">
+    <div id="inbox-panel" class="hidden">
       <div class="inbox-header">
         <div class="inbox-title">Daily Briefs & Deliverables</div>
-        <div class="inbox-meta">Click to open</div>
+        <button id="inbox-close" class="inbox-close">Close</button>
       </div>
       <div id="inbox-list" class="inbox-list"></div>
-      <div class="inbox-footer">JRPG dialog opens on click</div>
+    </div>
+
+    <div id="legend">
+      <div class="legend-title">Legend</div>
+      <div class="legend-row"><span class="dot online"></span> online</div>
+      <div class="legend-row"><span class="dot working"></span> working</div>
+      <div class="legend-row"><span class="dot idle"></span> idle</div>
+      <div class="legend-row"><span class="dot blocked"></span> blocked</div>
+      <div class="legend-row"><span class="badge">⏱️</span> cron</div>
+      <div class="legend-row"><span class="badge">🦞</span> main</div>
+      <div class="legend-row"><span class="badge">🤖</span> subagent</div>
     </div>
   </div>
 

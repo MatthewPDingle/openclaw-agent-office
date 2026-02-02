@@ -456,17 +456,31 @@ html, body {
   border-radius: 12px;
   padding: 12px;
   z-index: 3;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.35);
 }
+
+#inbox-panel.hidden { display: none; }
 
 .inbox-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   margin-bottom: 8px;
 }
 
 .inbox-title { font-size: 20px; font-weight: 700; }
-.inbox-meta { font-size: 16px; color: var(--muted); }
+
+.inbox-close {
+  background: #1b2445;
+  border: 2px solid #2b3b6a;
+  border-radius: 8px;
+  color: var(--text);
+  padding: 4px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.inbox-close:hover { background: #232f59; }
 
 .inbox-list {
   display: flex;

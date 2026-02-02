@@ -7,6 +7,9 @@ const hudRefresh = document.getElementById('hud-refresh');
 const hudWorking = document.getElementById('hud-working');
 const hudInbox = document.getElementById('hud-inbox');
 const inboxList = document.getElementById('inbox-list');
+const inboxPanel = document.getElementById('inbox-panel');
+const inboxDesk = document.getElementById('inbox-desk');
+const inboxClose = document.getElementById('inbox-close');
 
 const modal = document.getElementById('jrpg-modal');
 const modalTitle = document.getElementById('jrpg-title');
@@ -319,6 +322,16 @@ modalClose.addEventListener('click', closeDialog);
 modal.addEventListener('click', (e) => {
   if (e.target.classList.contains('jrpg-overlay')) closeDialog();
 });
+
+function openInbox() {
+  inboxPanel.classList.remove('hidden');
+}
+function closeInbox() {
+  inboxPanel.classList.add('hidden');
+}
+
+if (inboxDesk) inboxDesk.addEventListener('click', openInbox);
+if (inboxClose) inboxClose.addEventListener('click', closeInbox);
 
 function updateWhiteboard(stats = {}) {
   const model = stats.model || '—';
