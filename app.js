@@ -15,6 +15,14 @@ const modalText = document.getElementById('jrpg-text');
 const modalClose = document.getElementById('jrpg-close');
 const modalLink = document.getElementById('jrpg-link');
 
+const wbModel = document.getElementById('wb-model');
+const wbContext = document.getElementById('wb-context');
+const wbRemaining = document.getElementById('wb-remaining');
+const wbTokens = document.getElementById('wb-tokens');
+const wbUpdated = document.getElementById('wb-updated');
+const wbPlan = document.getElementById('wb-plan');
+const wbBar = document.getElementById('wb-bar');
+
 const nodes = new Map();
 let typeTimer = null;
 
@@ -303,6 +311,23 @@ modal.addEventListener('click', (e) => {
   if (e.target.classList.contains('jrpg-overlay')) closeDialog();
 });
 
+function updateWhiteboard(stats = {}) {
+  const model = stats.model || '—';
+  const used = stats.contextUsed || 0;
+  const total = stats.contextTotal || 0;
+  const percent = stats.percentUsed || (total ? Math.round((used / total) * 100) : 0);
+  const remaining = stats.remainingTokens ?? (total ? total - used : 0);
+  const tokens = stats.sessionTokens ?? used;
+
+  wbModel.textContent = model;
+  wbContext.textContent = total ? `${used.toLocaleString()} / ${total.toLocaleString()} (${percent}%)` : '—';
+  wbRemaining.textContent = total ? remaining.toLocaleString() : '—';
+  wbTokens.textContent = tokens ? tokens.toLocaleString() : '—';
+  wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';
+  wbPlan.textContent = stats.planLabel || 'Plan: $200/mo OpenAI (local estimate)';
+  wbBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+}
+
 function render(data) {
   const agents = data.agents || [];
   const workingCount = agents.filter(a => a.status === 'working').length;
@@ -328,6 +353,7 @@ function render(data) {
   }
 
   renderInbox(data.deliverables || []);
+  updateWhiteboard(data.stats || {});
 }
 
 async function tick() {

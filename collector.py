@@ -126,6 +126,26 @@ def load_deliverables():
         return []
 
 
+def build_stats(sessions):
+    main = sessions.get("agent:main:main", {})
+    context_total = main.get("contextTokens") or 0
+    context_used = main.get("totalTokens") or 0
+    percent = int(round((context_used / context_total) * 100)) if context_total else 0
+    remaining = max(context_total - context_used, 0) if context_total else 0
+    updated_at = iso_from_ms(main.get("updatedAt"))
+
+    return {
+        "model": main.get("model", "—"),
+        "contextUsed": context_used,
+        "contextTotal": context_total,
+        "percentUsed": percent,
+        "remainingTokens": remaining,
+        "sessionTokens": main.get("totalTokens", 0),
+        "updatedAt": updated_at,
+        "planLabel": "Plan: $200/mo OpenAI (local estimate)",
+    }
+
+
 def assign_positions(agents):
     buckets = {"working": [], "idle": [], "blocked": [], "cron": []}
     for a in agents:
@@ -225,6 +245,7 @@ def build_state():
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "agents": agents,
         "deliverables": load_deliverables(),
+        "stats": build_stats(sessions),
     }
 
 
