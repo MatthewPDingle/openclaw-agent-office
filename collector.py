@@ -201,6 +201,7 @@ def build_stats(sessions):
 
     return {
         "model": main.get("model", "—"),
+        "thinkingLevel": main.get("thinkingLevel", "—"),
         "contextUsed": context_used,
         "contextTotal": context_total,
         "percentUsed": percent,

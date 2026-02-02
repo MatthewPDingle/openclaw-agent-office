@@ -19,13 +19,12 @@ const modalClose = document.getElementById('jrpg-close');
 const modalLink = document.getElementById('jrpg-link');
 
 const wbModel = document.getElementById('wb-model');
+const wbThinking = document.getElementById('wb-thinking');
 const wbContext = document.getElementById('wb-context');
 const wbRemaining = document.getElementById('wb-remaining');
 const wbTokens = document.getElementById('wb-tokens');
 const wbUpdated = document.getElementById('wb-updated');
 const wbPlan = document.getElementById('wb-plan');
-const wbBudget = document.getElementById('wb-budget');
-const wbSpend = document.getElementById('wb-spend');
 const wbBar = document.getElementById('wb-bar');
 
 const nodes = new Map();
@@ -350,19 +349,12 @@ function updateWhiteboard(stats = {}) {
   const tokens = stats.sessionTokens ?? used;
 
   wbModel.textContent = model;
+  if (wbThinking) wbThinking.textContent = stats.thinkingLevel || '—';
   wbContext.textContent = total ? `${used.toLocaleString()} / ${total.toLocaleString()} (${percent}%)` : '—';
   wbRemaining.textContent = total ? remaining.toLocaleString() : '—';
   wbTokens.textContent = tokens ? tokens.toLocaleString() : '—';
   wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';
-  wbPlan.textContent = stats.planLabel || 'Plan: $200/mo OpenAI (local estimate)';
-  if (wbBudget) {
-    wbBudget.textContent = stats.monthlyLimitUsd ? `$${stats.monthlyLimitUsd}/mo` : '—';
-  }
-  if (wbSpend) {
-    wbSpend.textContent = (stats.estimatedSpendUsd !== null && stats.estimatedSpendUsd !== undefined)
-      ? `$${stats.estimatedSpendUsd}`
-      : '—';
-  }
+  wbPlan.textContent = 'Context HP';
   wbBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
 }
 
