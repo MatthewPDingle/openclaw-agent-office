@@ -333,6 +333,14 @@ function closeInbox() {
 if (inboxDesk) inboxDesk.addEventListener('click', openInbox);
 if (inboxClose) inboxClose.addEventListener('click', closeInbox);
 
+// keyboard shortcut: I to toggle inbox
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'i') {
+    if (inboxPanel.classList.contains('hidden')) openInbox();
+    else closeInbox();
+  }
+});
+
 function updateWhiteboard(stats = {}) {
   const model = stats.model || '—';
   const used = stats.contextUsed || 0;
