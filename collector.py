@@ -17,6 +17,7 @@ BASE = Path(__file__).resolve().parent
 STATE_PATH = BASE / "state.json"
 NAMES_PATH = BASE / "names.json"
 DELIVERABLES_PATH = BASE / "deliverables.json"
+PLAN_PATH = BASE / "plan.json"
 SESSIONS_PATH = Path.home() / ".openclaw/agents/main/sessions/sessions.json"
 
 NAME_POOL = [
@@ -26,10 +27,10 @@ NAME_POOL = [
 ]
 
 ZONE_POSITIONS = {
-    "working": [(26, 60), (44, 62), (62, 60), (36, 72), (56, 72), (76, 64)],
-    "idle": [(22, 30), (44, 28), (70, 30), (82, 44), (32, 44), (58, 44)],
-    "blocked": [(12, 52), (88, 52)],
-    "cron": [(14, 64), (20, 74), (26, 84)],
+    "working": [(28, 64), (46, 66), (64, 64), (36, 76), (56, 76), (76, 68)],
+    "idle": [(24, 58), (44, 56), (66, 58), (82, 62), (32, 70), (58, 70)],
+    "blocked": [(14, 60), (88, 60)],
+    "cron": [(18, 78), (26, 84), (34, 88)],
 }
 
 
@@ -126,6 +127,24 @@ def load_deliverables():
         return []
 
 
+def load_plan():
+    if not PLAN_PATH.exists():
+        return {
+            "label": "Plan: $200/mo OpenAI (local estimate)",
+            "monthlyLimitUsd": 200,
+            "estimatedSpendUsd": None,
+        }
+    try:
+        with open(PLAN_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {
+            "label": "Plan: $200/mo OpenAI (local estimate)",
+            "monthlyLimitUsd": 200,
+            "estimatedSpendUsd": None,
+        }
+
+
 def build_stats(sessions):
     main = sessions.get("agent:main:main", {})
     context_total = main.get("contextTokens") or 0
@@ -133,6 +152,7 @@ def build_stats(sessions):
     percent = int(round((context_used / context_total) * 100)) if context_total else 0
     remaining = max(context_total - context_used, 0) if context_total else 0
     updated_at = iso_from_ms(main.get("updatedAt"))
+    plan = load_plan()
 
     return {
         "model": main.get("model", "—"),
@@ -142,7 +162,9 @@ def build_stats(sessions):
         "remainingTokens": remaining,
         "sessionTokens": main.get("totalTokens", 0),
         "updatedAt": updated_at,
-        "planLabel": "Plan: $200/mo OpenAI (local estimate)",
+        "planLabel": plan.get("label", "Plan: $200/mo OpenAI (local estimate)"),
+        "monthlyLimitUsd": plan.get("monthlyLimitUsd"),
+        "estimatedSpendUsd": plan.get("estimatedSpendUsd"),
     }
 
 

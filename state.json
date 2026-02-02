@@ -81,6 +81,8 @@
     "remainingTokens": 220000,
     "sessionTokens": 180000,
     "updatedAt": "2026-02-02T00:00:00.000Z",
-    "planLabel": "Plan: $200/mo OpenAI (local estimate)"
+    "planLabel": "Plan: $200/mo OpenAI (local estimate)",
+    "monthlyLimitUsd": 200,
+    "estimatedSpendUsd": null
   }
 }

@@ -21,6 +21,8 @@ const wbRemaining = document.getElementById('wb-remaining');
 const wbTokens = document.getElementById('wb-tokens');
 const wbUpdated = document.getElementById('wb-updated');
 const wbPlan = document.getElementById('wb-plan');
+const wbBudget = document.getElementById('wb-budget');
+const wbSpend = document.getElementById('wb-spend');
 const wbBar = document.getElementById('wb-bar');
 
 const nodes = new Map();
@@ -123,7 +125,7 @@ function renderPixelAvatar(canvas, seed, role) {
 
   for (let y = 0; y < 8; y++) {
     for (let x = 0; x < 4; x++) {
-      if (rand() > 0.52) {
+      if (rand() > 0.5) {
         const color = palette[Math.floor(rand() * palette.length)];
         ctx.fillStyle = color;
         ctx.fillRect(x * 2, y * 2, 2, 2);
@@ -131,6 +133,13 @@ function renderPixelAvatar(canvas, seed, role) {
       }
     }
   }
+
+  // eyes + mouth for character feel
+  ctx.fillStyle = '#111827';
+  ctx.fillRect(6, 6, 2, 2);
+  ctx.fillRect(8, 6, 2, 2);
+  ctx.fillStyle = '#1f2937';
+  ctx.fillRect(7, 9, 2, 1);
 
   if (role === 'main') {
     ctx.fillStyle = '#ff6b4a';
@@ -325,6 +334,14 @@ function updateWhiteboard(stats = {}) {
   wbTokens.textContent = tokens ? tokens.toLocaleString() : '—';
   wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';
   wbPlan.textContent = stats.planLabel || 'Plan: $200/mo OpenAI (local estimate)';
+  if (wbBudget) {
+    wbBudget.textContent = stats.monthlyLimitUsd ? `$${stats.monthlyLimitUsd}/mo` : '—';
+  }
+  if (wbSpend) {
+    wbSpend.textContent = (stats.estimatedSpendUsd !== null && stats.estimatedSpendUsd !== undefined)
+      ? `$${stats.estimatedSpendUsd}`
+      : '—';
+  }
   wbBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
 }
 
