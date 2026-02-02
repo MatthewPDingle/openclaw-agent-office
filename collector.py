@@ -6,7 +6,6 @@ Reads OpenClaw session data and writes agent-office/state.json for the UI.
 
 import argparse
 import json
-import os
 import subprocess
 import time
 from collections import deque
@@ -17,6 +16,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 STATE_PATH = BASE / "state.json"
 NAMES_PATH = BASE / "names.json"
+DELIVERABLES_PATH = BASE / "deliverables.json"
 SESSIONS_PATH = Path.home() / ".openclaw/agents/main/sessions/sessions.json"
 
 NAME_POOL = [
@@ -56,14 +56,12 @@ def save_names(names):
 def assign_name(names, key):
     if key in names:
         return names[key]
-    # pick first unused
     used = set(names.values())
     for n in NAME_POOL:
         if n not in used:
             names[key] = n
             save_names(names)
             return n
-    # fallback
     names[key] = f"Agent-{len(names)+1}"
     save_names(names)
     return names[key]
@@ -91,10 +89,9 @@ def extract_tools(session_file):
                 name = item.get("name")
                 if name:
                     tools.append(name)
-    # unique, preserve order
     seen = set()
     uniq = []
-    for t in tools[::-1]:  # newest first
+    for t in tools[::-1]:
         if t in seen:
             continue
         seen.add(t)
@@ -118,8 +115,18 @@ def load_cron_jobs():
         return {}, {}
 
 
+def load_deliverables():
+    if not DELIVERABLES_PATH.exists():
+        return []
+    try:
+        with open(DELIVERABLES_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data.get("items", []) if isinstance(data, dict) else data
+    except Exception:
+        return []
+
+
 def assign_positions(agents):
-    # group agents by zone and assign positions without overlap
     buckets = {"working": [], "idle": [], "blocked": [], "cron": []}
     for a in agents:
         zone = "cron" if a.get("role") == "cron" else a.get("status", "idle")
@@ -143,7 +150,11 @@ def assign_positions(agents):
 
 def build_state():
     if not SESSIONS_PATH.exists():
-        return {"updatedAt": datetime.now(timezone.utc).isoformat(), "agents": []}
+        return {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "agents": [],
+            "deliverables": load_deliverables(),
+        }
 
     with open(SESSIONS_PATH, "r", encoding="utf-8") as f:
         sessions = json.load(f)
@@ -213,6 +224,7 @@ def build_state():
     return {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "agents": agents,
+        "deliverables": load_deliverables(),
     }
 
 

@@ -5,8 +5,18 @@ const layer = document.getElementById('agents-layer');
 const hudStatus = document.getElementById('hud-status');
 const hudRefresh = document.getElementById('hud-refresh');
 const hudWorking = document.getElementById('hud-working');
+const hudInbox = document.getElementById('hud-inbox');
+const inboxList = document.getElementById('inbox-list');
+
+const modal = document.getElementById('jrpg-modal');
+const modalTitle = document.getElementById('jrpg-title');
+const modalFrom = document.getElementById('jrpg-from');
+const modalText = document.getElementById('jrpg-text');
+const modalClose = document.getElementById('jrpg-close');
+const modalLink = document.getElementById('jrpg-link');
 
 const nodes = new Map();
+let typeTimer = null;
 
 const TOOL_ICONS = {
   web_search: '🔎',
@@ -28,6 +38,22 @@ const TOOL_ICONS = {
 };
 
 const AVATARS = ['🤖','🧠','🧑‍💻','🛰️','🛠️','🧭','🦊','🦉','🦾','🧩','🧪','🧬'];
+const PALETTES = [
+  ['#e6e6e6', '#8ed1fc', '#0693e3', '#0b2e59'],
+  ['#f7d794', '#f3a683', '#f19066', '#574b90'],
+  ['#c7ecee', '#7ed6df', '#22a6b3', '#130f40'],
+  ['#f8a5c2', '#f78fb3', '#cf6a87', '#574b90'],
+  ['#badc58', '#6ab04c', '#1e7f5c', '#0a3d62'],
+];
+
+function mulberry32(a) {
+  return function() {
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 function hashCode(str) {
   let h = 0;
@@ -79,6 +105,31 @@ function truncate(str, n = 60) {
   return str.length > n ? str.slice(0, n - 1) + '…' : str;
 }
 
+function renderPixelAvatar(canvas, seed, role) {
+  const ctx = canvas.getContext('2d');
+  const rand = mulberry32(seed);
+  const palette = PALETTES[seed % PALETTES.length];
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#0b1020';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 4; x++) {
+      if (rand() > 0.52) {
+        const color = palette[Math.floor(rand() * palette.length)];
+        ctx.fillStyle = color;
+        ctx.fillRect(x * 2, y * 2, 2, 2);
+        ctx.fillRect((7 - x) * 2, y * 2, 2, 2);
+      }
+    }
+  }
+
+  if (role === 'main') {
+    ctx.fillStyle = '#ff6b4a';
+    ctx.fillRect(6, 0, 4, 2);
+  }
+}
+
 function createAgentNode(agent) {
   const el = document.createElement('div');
   el.className = 'agent';
@@ -86,7 +137,17 @@ function createAgentNode(agent) {
 
   const sprite = document.createElement('div');
   sprite.className = 'sprite';
-  sprite.textContent = pickAvatar(agent);
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'pixel-avatar';
+  canvas.width = 16;
+  canvas.height = 16;
+  sprite.appendChild(canvas);
+
+  const badge = document.createElement('div');
+  badge.className = 'badge';
+  badge.textContent = agent.role === 'cron' ? '⏱️' : (agent.role === 'main' ? '🦞' : '🤖');
+  sprite.appendChild(badge);
 
   const label = document.createElement('div');
   label.className = 'label';
@@ -136,6 +197,8 @@ function createAgentNode(agent) {
   el._tools = tools;
   el._labelText = labelText;
   el._labelDot = labelDot;
+  el._canvas = canvas;
+  el._badge = badge;
 
   el.addEventListener('click', () => {
     for (const n of nodes.values()) n.classList.remove('selected');
@@ -150,7 +213,6 @@ function updateAgentNode(el, agent) {
   el.dataset.status = agent.status || 'idle';
   el.style.left = `${agent.pos?.x ?? 50}%`;
   el.style.top = `${agent.pos?.y ?? 50}%`;
-  el.querySelector('.sprite').textContent = pickAvatar(agent);
 
   el._labelText.textContent = agent.name || agent.id;
   el._labelDot.dataset.status = agent.status || 'idle';
@@ -160,6 +222,10 @@ function updateAgentNode(el, agent) {
   el._state.textContent = (agent.status || 'idle').toUpperCase();
   el._last.textContent = `Last: ${timeAgo(agent.lastMessageAt)}`;
   el._tools.textContent = toolsToIcons(agent.tools);
+
+  const seed = hashCode(agent.id || '');
+  renderPixelAvatar(el._canvas, seed, agent.role);
+  el._badge.textContent = agent.role === 'cron' ? '⏱️' : (agent.role === 'main' ? '🦞' : '🤖');
 }
 
 async function fetchState() {
@@ -167,6 +233,75 @@ async function fetchState() {
   if (!res.ok) throw new Error('Failed to load state.json');
   return res.json();
 }
+
+function renderInbox(items = []) {
+  inboxList.innerHTML = '';
+  hudInbox.textContent = String(items.length);
+
+  items.forEach((item, idx) => {
+    const el = document.createElement('div');
+    el.className = 'inbox-item';
+    el.dataset.idx = String(idx);
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = item.title || 'Untitled';
+
+    const from = document.createElement('div');
+    from.className = 'from';
+    from.textContent = `From: ${item.from || 'Unknown'}`;
+
+    const time = document.createElement('div');
+    time.className = 'time';
+    time.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : '—';
+
+    el.appendChild(title);
+    el.appendChild(from);
+    el.appendChild(time);
+
+    el.addEventListener('click', () => openDialog(item));
+    inboxList.appendChild(el);
+  });
+}
+
+function typeText(text) {
+  if (typeTimer) clearInterval(typeTimer);
+  modalText.textContent = '';
+  let i = 0;
+  typeTimer = setInterval(() => {
+    modalText.textContent += text[i] || '';
+    i += 1;
+    if (i >= text.length) {
+      clearInterval(typeTimer);
+      typeTimer = null;
+    }
+  }, 12);
+}
+
+function openDialog(item) {
+  modal.classList.remove('hidden');
+  modalTitle.textContent = item.title || 'Brief';
+  modalFrom.textContent = `From: ${item.from || 'Unknown'} · ${item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}`;
+  const body = item.body || item.summary || '—';
+  typeText(body);
+
+  if (item.link) {
+    modalLink.classList.remove('hidden');
+    modalLink.onclick = () => window.open(item.link, '_blank');
+  } else {
+    modalLink.classList.add('hidden');
+  }
+}
+
+function closeDialog() {
+  modal.classList.add('hidden');
+  if (typeTimer) clearInterval(typeTimer);
+}
+
+modalClose.addEventListener('click', closeDialog);
+modal.addEventListener('click', (e) => {
+  if (e.target.classList.contains('jrpg-overlay')) closeDialog();
+});
 
 function render(data) {
   const agents = data.agents || [];
@@ -185,13 +320,14 @@ function render(data) {
     updateAgentNode(el, agent);
   }
 
-  // remove old nodes
   for (const [id, el] of nodes.entries()) {
     if (!seen.has(id)) {
       el.remove();
       nodes.delete(id);
     }
   }
+
+  renderInbox(data.deliverables || []);
 }
 
 async function tick() {
@@ -206,5 +342,4 @@ async function tick() {
 }
 
 setInterval(tick, REFRESH_MS);
-// initial
 setTimeout(tick, 50);

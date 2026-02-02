@@ -7,53 +7,79 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="app">
-    <header>
-      <div class="title">
+  <div id="office">
+    <div id="top-ui">
+      <div class="brand">
         <div class="logo">🦞</div>
         <div>
-          <h1>Agent Office</h1>
-          <div class="subtitle">Claw & sub‑agents at work</div>
+          <div class="brand-title">Agent Office</div>
+          <div class="brand-sub">Claw & sub‑agents at work</div>
         </div>
       </div>
       <div class="hud">
         <div class="hud-item"><span class="dot online"></span> <span id="hud-status">online</span></div>
-        <div class="hud-item">Last refresh: <span id="hud-refresh">—</span></div>
+        <div class="hud-item">Refresh: <span id="hud-refresh">—</span></div>
         <div class="hud-item">Working: <span id="hud-working">0</span></div>
+        <div class="hud-item">Inbox: <span id="hud-inbox">0</span></div>
       </div>
-    </header>
+    </div>
 
-    <main>
-      <div id="office">
-        <div class="wall"></div>
-        <div class="floor"></div>
+    <div id="scene">
+      <div class="wall"></div>
+      <div class="floor"></div>
 
-        <!-- furniture -->
-        <div class="desk d1"></div>
-        <div class="desk d2"></div>
-        <div class="desk d3"></div>
-        <div class="desk d4"></div>
-        <div class="plant p1"></div>
-        <div class="plant p2"></div>
-        <div class="whiteboard"></div>
-        <div class="window"></div>
-        <div class="server"></div>
-        <div class="sofa"></div>
-        <div class="rug"></div>
+      <!-- Japanese office props -->
+      <div class="shoji"></div>
+      <div class="scroll"></div>
+      <div class="cabinet"></div>
+      <div class="printer"></div>
 
-        <!-- agents -->
-        <div id="agents-layer"></div>
+      <!-- desks -->
+      <div class="desk d1"></div>
+      <div class="desk d2"></div>
+      <div class="desk d3"></div>
+      <div class="desk d4"></div>
+
+      <!-- inbox desk -->
+      <div class="inbox-desk">
+        <div class="inbox-sign">INBOX</div>
+        <div class="inbox-tray">
+          <div class="tray-paper"></div>
+          <div class="tray-paper"></div>
+          <div class="tray-paper"></div>
+        </div>
+        <div class="inbox-light"></div>
       </div>
-    </main>
 
-    <footer>
-      <div>Refresh: every <strong>2s</strong> · Smooth motion enabled</div>
-      <div class="legend">
-        <span><span class="dot working"></span> working</span>
-        <span><span class="dot idle"></span> idle</span>
-        <span><span class="dot blocked"></span> blocked</span>
+      <div class="plant p1"></div>
+      <div class="plant p2"></div>
+      <div class="rug"></div>
+
+      <div id="agents-layer"></div>
+    </div>
+
+    <div id="inbox-panel">
+      <div class="inbox-header">
+        <div class="inbox-title">Daily Briefs & Deliverables</div>
+        <div class="inbox-meta">Click to open</div>
       </div>
-    </footer>
+      <div id="inbox-list" class="inbox-list"></div>
+      <div class="inbox-footer">JRPG dialog opens on click</div>
+    </div>
+  </div>
+
+  <!-- JRPG dialog -->
+  <div id="jrpg-modal" class="hidden">
+    <div class="jrpg-overlay"></div>
+    <div class="jrpg-box">
+      <div class="jrpg-title" id="jrpg-title">Brief</div>
+      <div class="jrpg-from" id="jrpg-from">From: —</div>
+      <div class="jrpg-text" id="jrpg-text"></div>
+      <div class="jrpg-actions">
+        <button id="jrpg-close">Close</button>
+        <button id="jrpg-link" class="hidden">Open Link</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
