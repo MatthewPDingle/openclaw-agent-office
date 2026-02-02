@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-02-02T06:57:07.244512+00:00",
+  "updatedAt": "2026-02-02T07:35:00.948245+00:00",
   "agents": [
     {
       "id": "agent:main:main",
@@ -10,10 +10,10 @@
       "tools": [
         "write",
         "edit",
-        "read",
-        "exec"
+        "exec",
+        "read"
       ],
-      "lastMessageAt": "2026-02-02T06:53:29.673000+00:00",
+      "lastMessageAt": "2026-02-02T07:31:43.286000+00:00",
       "pos": {
         "x": 23,
         "y": 58
@@ -28,7 +28,7 @@
       "tools": [
         "cron"
       ],
-      "lastMessageAt": "2026-02-02T06:29:53.068000+00:00",
+      "lastMessageAt": "2026-02-02T07:32:17.571000+00:00",
       "pos": {
         "x": 26,
         "y": 84
@@ -43,7 +43,7 @@
       "tools": [
         "cron"
       ],
-      "lastMessageAt": "2026-02-02T02:05:32.429000+00:00",
+      "lastMessageAt": "2026-02-02T07:28:32.650000+00:00",
       "pos": {
         "x": 18,
         "y": 78
@@ -94,14 +94,15 @@
   ],
   "stats": {
     "model": "gpt-5.2-codex",
-    "contextUsed": 239340,
+    "thinkingLevel": "xhigh",
+    "contextUsed": 257622,
     "contextTotal": 400000,
-    "percentUsed": 60,
-    "remainingTokens": 160660,
-    "sessionTokens": 239340,
-    "updatedAt": "2026-02-02T06:53:29.673000+00:00",
-    "planLabel": "Plan: $200/mo OpenAI (local estimate)",
-    "monthlyLimitUsd": 200,
-    "estimatedSpendUsd": 15.93
+    "percentUsed": 64,
+    "remainingTokens": 142378,
+    "sessionTokens": 257622,
+    "tokensDaily": 4399014,
+    "tokensWeekly": 4399014,
+    "tokensTotal": 5847047,
+    "updatedAt": "2026-02-02T07:31:43.286000+00:00"
   }
 }

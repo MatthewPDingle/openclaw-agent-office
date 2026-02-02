@@ -9,7 +9,7 @@ import json
 import subprocess
 import time
 from collections import deque
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from hashlib import md5
 from pathlib import Path
 
@@ -145,23 +145,34 @@ def load_plan():
         }
 
 
+LOCAL_TZ = datetime.now().astimezone().tzinfo
+_TOKEN_CACHE = {"last_calc": 0, "daily": 0, "weekly": 0, "total": 0}
+
+
 def parse_ts(ts):
     if not ts:
         return None
     try:
         if ts.endswith("Z"):
             ts = ts.replace("Z", "+00:00")
-        return datetime.fromisoformat(ts)
+        dt = datetime.fromisoformat(ts)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(LOCAL_TZ)
     except Exception:
         return None
 
 
-def estimate_monthly_spend(sessions):
-    # sum usage.cost.total for current month across session files
-    start = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    total = 0.0
+def compute_token_sums(sessions):
+    now = datetime.now(LOCAL_TZ)
+    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    week_start = day_start - timedelta(days=day_start.weekday())
 
-    for key, info in sessions.items():
+    total = 0
+    weekly = 0
+    daily = 0
+
+    for info in sessions.values():
         session_file = info.get("sessionFile")
         if not session_file:
             continue
@@ -176,16 +187,41 @@ def estimate_monthly_spend(sessions):
                     except Exception:
                         continue
                     ts = parse_ts(obj.get("timestamp") or obj.get("message", {}).get("timestamp"))
-                    if ts and ts < start:
+                    if not ts:
                         continue
                     usage = obj.get("message", {}).get("usage", {})
-                    cost = usage.get("cost", {}).get("total")
-                    if isinstance(cost, (int, float)):
-                        total += float(cost)
+                    tokens = usage.get("totalTokens")
+                    if isinstance(tokens, (int, float)) and tokens > 0:
+                        tokens = int(tokens)
+                    else:
+                        tokens = 0
+                        for key in ("input", "output", "cacheRead", "cacheWrite"):
+                            if isinstance(usage.get(key), (int, float)):
+                                tokens += int(usage.get(key))
+                    if tokens == 0:
+                        continue
+                    total += tokens
+                    if ts >= week_start:
+                        weekly += tokens
+                    if ts >= day_start:
+                        daily += tokens
         except Exception:
             continue
 
-    return round(total, 2)
+    return daily, weekly, total
+
+
+def token_sums_cached(sessions, min_interval=30):
+    now = time.time()
+    if now - _TOKEN_CACHE["last_calc"] < min_interval:
+        return _TOKEN_CACHE["daily"], _TOKEN_CACHE["weekly"], _TOKEN_CACHE["total"]
+
+    daily, weekly, total = compute_token_sums(sessions)
+    _TOKEN_CACHE["last_calc"] = now
+    _TOKEN_CACHE["daily"] = daily
+    _TOKEN_CACHE["weekly"] = weekly
+    _TOKEN_CACHE["total"] = total
+    return daily, weekly, total
 
 
 def build_stats(sessions):
@@ -195,9 +231,7 @@ def build_stats(sessions):
     percent = int(round((context_used / context_total) * 100)) if context_total else 0
     remaining = max(context_total - context_used, 0) if context_total else 0
     updated_at = iso_from_ms(main.get("updatedAt"))
-    plan = load_plan()
-
-    est_spend = estimate_monthly_spend(sessions)
+    daily, weekly, total = token_sums_cached(sessions)
 
     return {
         "model": main.get("model", "—"),
@@ -207,10 +241,10 @@ def build_stats(sessions):
         "percentUsed": percent,
         "remainingTokens": remaining,
         "sessionTokens": main.get("totalTokens", 0),
+        "tokensDaily": daily,
+        "tokensWeekly": weekly,
+        "tokensTotal": total,
         "updatedAt": updated_at,
-        "planLabel": plan.get("label", "Plan: $200/mo OpenAI (local estimate)"),
-        "monthlyLimitUsd": plan.get("monthlyLimitUsd"),
-        "estimatedSpendUsd": est_spend,
     }
 
 
