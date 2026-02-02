@@ -21,7 +21,7 @@ html, body {
   background: #070a14;
   color: var(--text);
   font-family: 'VT323', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.2;
 }
 
@@ -337,48 +337,50 @@ html, body {
 }
 
 .agent[data-status="working"] { filter: drop-shadow(0 0 10px rgba(72, 255, 179, 0.25)); }
-.agent[data-status="idle"] { filter: drop-shadow(0 0 8px rgba(120, 160, 255, 0.22)); }
-.agent[data-status="blocked"] { filter: drop-shadow(0 0 12px rgba(255, 80, 80, 0.35)); }
+.agent[data-status="idle"] { filter: drop-shadow(0 0 8px rgba(120, 160, 255, 0.18)); }
+.agent[data-status="blocked"] { filter: drop-shadow(0 0 12px rgba(255, 80, 80, 0.3)); }
 
 .sprite {
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  background: #0f1530;
-  border: 2px solid #2b3b6a;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
   display: grid;
   place-items: center;
   position: relative;
-  box-shadow: 0 6px 10px rgba(0,0,0,0.25);
+  box-shadow: none;
 }
 
 .pixel-avatar {
   width: 44px;
   height: 44px;
   image-rendering: pixelated;
+  border-radius: 6px;
+  background: transparent;
 }
 
 .badge {
   position: absolute;
   right: -6px;
   bottom: -6px;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 6px;
   background: #1b2445;
   border: 2px solid #2b3b6a;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .label {
   margin-top: 6px;
-  background: rgba(13, 18, 38, 0.9);
-  border: 2px solid #2b3b6a;
+  background: rgba(13, 18, 38, 0.7);
+  border: 1px solid #2b3b6a;
   border-radius: 8px;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text);
   display: inline-flex;
   align-items: center;
