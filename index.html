@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Office — Claw & Crew</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="title">
+        <div class="logo">🦞</div>
+        <div>
+          <h1>Agent Office</h1>
+          <div class="subtitle">Claw & sub‑agents at work</div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="hud-item"><span class="dot online"></span> <span id="hud-status">online</span></div>
+        <div class="hud-item">Last refresh: <span id="hud-refresh">—</span></div>
+        <div class="hud-item">Working: <span id="hud-working">0</span></div>
+      </div>
+    </header>
+
+    <main>
+      <div id="office">
+        <div class="wall"></div>
+        <div class="floor"></div>
+
+        <!-- furniture -->
+        <div class="desk d1"></div>
+        <div class="desk d2"></div>
+        <div class="desk d3"></div>
+        <div class="desk d4"></div>
+        <div class="plant p1"></div>
+        <div class="plant p2"></div>
+        <div class="whiteboard"></div>
+        <div class="window"></div>
+        <div class="server"></div>
+        <div class="sofa"></div>
+        <div class="rug"></div>
+
+        <!-- agents -->
+        <div id="agents-layer"></div>
+      </div>
+    </main>
+
+    <footer>
+      <div>Refresh: every <strong>2s</strong> · Smooth motion enabled</div>
+      <div class="legend">
+        <span><span class="dot working"></span> working</span>
+        <span><span class="dot idle"></span> idle</span>
+        <span><span class="dot blocked"></span> blocked</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

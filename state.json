@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-02-02T00:00:00.000Z",
+  "agents": [
+    {
+      "id": "agent:main:main",
+      "name": "Claw",
+      "role": "main",
+      "status": "working",
+      "task": "Chatting with Matt",
+      "tools": ["message", "exec"],
+      "lastMessageAt": "2026-02-02T00:00:00.000Z",
+      "pos": {"x": 32, "y": 62}
+    },
+    {
+      "id": "agent:main:cron:moltbook",
+      "name": "Harbor",
+      "role": "cron",
+      "status": "blocked",
+      "task": "Moltbook engage (read-only) — write endpoints 401",
+      "tools": ["cron", "web_fetch"],
+      "lastMessageAt": "2026-02-02T00:00:00.000Z",
+      "pos": {"x": 18, "y": 75}
+    },
+    {
+      "id": "agent:main:subagent:scout",
+      "name": "Scout",
+      "role": "subagent",
+      "status": "idle",
+      "task": "Standing by",
+      "tools": ["web_search"],
+      "lastMessageAt": "2026-02-02T00:00:00.000Z",
+      "pos": {"x": 68, "y": 68}
+    },
+    {
+      "id": "agent:main:cron:digest",
+      "name": "Herald",
+      "role": "cron",
+      "status": "idle",
+      "task": "Daily OpenClaw + AI edge digest",
+      "tools": ["cron", "web_fetch"],
+      "lastMessageAt": "2026-02-02T00:00:00.000Z",
+      "pos": {"x": 82, "y": 58}
+    }
+  ]
+}

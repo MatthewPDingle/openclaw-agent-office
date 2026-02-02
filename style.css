@@ -1,0 +1,304 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --text: #e7ecff;
+  --muted: #9aa6c6;
+  --accent: #ff6b4a;
+  --floor: #1f2746;
+  --floor-grid: rgba(255,255,255,0.05);
+  --wall: #0f1530;
+  --desk: #2b355f;
+  --desk-edge: #3c487a;
+  --plant: #4ac36f;
+  --whiteboard: #e7f0ff;
+  --window: #22305c;
+  --server: #18213f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+  background: radial-gradient(1200px 600px at 30% -10%, #1c2850 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+#app {
+  max-width: 1200px;
+  margin: 24px auto 32px;
+  padding: 0 16px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #1b2445;
+  border: 1px solid #28325a;
+  border-radius: 12px;
+  font-size: 26px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hud {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hud-item {
+  background: #121a33;
+  border: 1px solid #223059;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+main {
+  position: relative;
+}
+
+#office {
+  position: relative;
+  height: min(68vh, 620px);
+  min-height: 460px;
+  background: var(--wall);
+  border-radius: 18px;
+  border: 1px solid #1e2a4f;
+  overflow: hidden;
+}
+
+.wall {
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: linear-gradient(180deg, #0f1530 0%, #111a35 60%, #151d3a 100%);
+}
+
+.floor {
+  position: absolute;
+  inset: 45% 0 0 0;
+  background:
+    linear-gradient(90deg, var(--floor-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(0deg, var(--floor-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--floor);
+  box-shadow: inset 0 12px 24px rgba(0,0,0,0.25);
+}
+
+/* Furniture */
+.desk {
+  position: absolute;
+  width: 120px;
+  height: 48px;
+  background: linear-gradient(180deg, var(--desk) 0%, #222b52 100%);
+  border: 1px solid var(--desk-edge);
+  border-radius: 10px;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.25);
+}
+.d1 { left: 14%; top: 58%; }
+.d2 { left: 36%; top: 60%; }
+.d3 { left: 58%; top: 58%; }
+.d4 { left: 78%; top: 60%; }
+
+.plant {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #6ee28c, var(--plant));
+  box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+}
+.p1 { left: 10%; top: 44%; }
+.p2 { right: 12%; top: 44%; }
+
+.whiteboard {
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  width: 160px;
+  height: 70px;
+  background: var(--whiteboard);
+  border-radius: 8px;
+  border: 1px solid #cdd9ff;
+  opacity: 0.9;
+}
+
+.window {
+  position: absolute;
+  left: 6%;
+  top: 10%;
+  width: 180px;
+  height: 90px;
+  background: linear-gradient(180deg, #2a4a8a, #13234d);
+  border-radius: 10px;
+  border: 2px solid #24335c;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.4);
+}
+
+.server {
+  position: absolute;
+  left: 6%;
+  top: 28%;
+  width: 60px;
+  height: 90px;
+  background: var(--server);
+  border: 1px solid #2b3964;
+  border-radius: 8px;
+  box-shadow: 0 10px 16px rgba(0,0,0,0.25);
+}
+
+.sofa {
+  position: absolute;
+  right: 10%;
+  top: 52%;
+  width: 140px;
+  height: 60px;
+  background: #232d55;
+  border: 1px solid #2c3968;
+  border-radius: 18px;
+  box-shadow: 0 10px 16px rgba(0,0,0,0.25);
+}
+
+.rug {
+  position: absolute;
+  left: 38%;
+  top: 70%;
+  width: 260px;
+  height: 110px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border-radius: 40px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+#agents-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.agent {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: left 0.9s ease, top 0.9s ease, transform 0.6s ease;
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.agent[data-status="working"] { filter: drop-shadow(0 0 10px rgba(72, 255, 179, 0.25)); }
+.agent[data-status="idle"] { filter: drop-shadow(0 0 8px rgba(120, 160, 255, 0.22)); }
+.agent[data-status="blocked"] { filter: drop-shadow(0 0 12px rgba(255, 80, 80, 0.35)); }
+
+.sprite {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff7a4f, #ff4f73);
+  border: 2px solid rgba(255,255,255,0.25);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.agent[data-status="idle"] .sprite { background: linear-gradient(135deg, #4d74ff, #5f8bff); }
+.agent[data-status="blocked"] .sprite { background: linear-gradient(135deg, #ff3b3b, #ff6b6b); }
+
+.card {
+  margin-top: 6px;
+  background: rgba(10, 14, 30, 0.85);
+  border: 1px solid #263359;
+  border-radius: 10px;
+  padding: 6px 8px;
+  min-width: 170px;
+  transform: translateX(-30%);
+}
+
+.card .name {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.card .task {
+  font-size: 11px;
+  color: var(--text);
+  margin: 2px 0;
+  opacity: 0.9;
+}
+
+.card .meta {
+  font-size: 10px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card .tools {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  background: #7b88aa;
+}
+.dot.online { background: #57e389; }
+.dot.working { background: #57e389; }
+.dot.idle { background: #6aa2ff; }
+.dot.blocked { background: #ff6b6b; }
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-4px); }
+}
+
+@media (max-width: 900px) {
+  #office { height: 520px; }
+  .card { min-width: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent { animation: none; transition: none; }
+}
