@@ -19,6 +19,7 @@ NAMES_PATH = BASE / "names.json"
 DELIVERABLES_PATH = BASE / "deliverables.json"
 PLAN_PATH = BASE / "plan.json"
 SESSIONS_PATH = Path.home() / ".openclaw/agents/main/sessions/sessions.json"
+RESTART_SENTINEL_PATH = Path.home() / ".openclaw/restart-sentinel.json"
 
 NAME_POOL = [
     "Scout", "Beacon", "Sprocket", "Quill", "Mosaic", "Rook", "Nova",
@@ -145,8 +146,101 @@ def load_plan():
         }
 
 
+def load_restart_sentinel():
+    if not RESTART_SENTINEL_PATH.exists():
+        return None
+    try:
+        with open(RESTART_SENTINEL_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        # keep only the fields we render
+        if isinstance(data, dict):
+            return {
+                "kind": data.get("kind"),
+                "status": data.get("status"),
+                "ts": data.get("ts"),
+                "message": data.get("message"),
+            }
+        return None
+    except Exception:
+        return None
+
+
+def ui_build_id():
+    """Compute a lightweight build id from UI file mtimes.
+
+    Used by the browser to auto-reload when app.js/style/index change.
+    """
+    parts = []
+    for p in (BASE / "index.html", BASE / "app.js", BASE / "style.css"):
+        try:
+            st = p.stat()
+            parts.append(f"{p.name}:{int(st.st_mtime)}:{st.st_size}")
+        except Exception:
+            parts.append(f"{p.name}:missing")
+    return md5("|".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
+def fetch_channel_status_cached(min_interval=30):
+    now = time.time()
+    if now - _STATUS_CACHE["last_fetch"] < min_interval:
+        return _STATUS_CACHE["channels"], _STATUS_CACHE["gateway"]
+
+    channels = []
+    gateway = None
+
+    try:
+        out = subprocess.check_output(
+            ["openclaw", "status", "--json"],
+            text=True,
+            timeout=10,
+        )
+        data = json.loads(out)
+
+        # best-effort extraction (keep this resilient to schema changes)
+        chans = data.get("channels") or data.get("result", {}).get("channels")
+        if isinstance(chans, list):
+            for c in chans:
+                if not isinstance(c, dict):
+                    continue
+                channels.append({
+                    "name": c.get("name") or c.get("channel"),
+                    "enabled": c.get("enabled"),
+                    "state": c.get("state") or c.get("status"),
+                    "detail": c.get("detail"),
+                })
+        elif isinstance(chans, dict):
+            # some versions may return a map
+            for name, c in chans.items():
+                if not isinstance(c, dict):
+                    continue
+                channels.append({
+                    "name": name,
+                    "enabled": c.get("enabled"),
+                    "state": c.get("state") or c.get("status"),
+                    "detail": c.get("detail"),
+                })
+
+        gw = data.get("gateway") or data.get("result", {}).get("gateway")
+        if isinstance(gw, dict):
+            gateway = {
+                "reachable": gw.get("reachable"),
+                "url": gw.get("url") or gw.get("ws"),
+                "bind": gw.get("bind"),
+                "port": gw.get("port"),
+            }
+    except Exception:
+        channels = []
+        gateway = None
+
+    _STATUS_CACHE["last_fetch"] = now
+    _STATUS_CACHE["channels"] = channels
+    _STATUS_CACHE["gateway"] = gateway
+    return channels, gateway
+
+
 LOCAL_TZ = datetime.now().astimezone().tzinfo
 _TOKEN_CACHE = {"last_calc": 0, "daily": 0, "weekly": 0, "total": 0}
+_STATUS_CACHE = {"last_fetch": 0, "channels": [], "gateway": None}
 
 
 def parse_ts(ts):
@@ -271,11 +365,19 @@ def assign_positions(agents):
 
 
 def build_state():
+    channels, gateway = fetch_channel_status_cached(min_interval=30)
+    ui = {"buildId": ui_build_id()}
+    restart = load_restart_sentinel()
+
     if not SESSIONS_PATH.exists():
         return {
             "updatedAt": datetime.now(timezone.utc).isoformat(),
             "agents": [],
             "deliverables": load_deliverables(),
+            "channels": channels,
+            "gateway": gateway,
+            "restart": restart,
+            "ui": ui,
         }
 
     with open(SESSIONS_PATH, "r", encoding="utf-8") as f:
@@ -348,6 +450,10 @@ def build_state():
         "agents": agents,
         "deliverables": load_deliverables(),
         "stats": build_stats(sessions),
+        "channels": channels,
+        "gateway": gateway,
+        "restart": restart,
+        "ui": ui,
     }
 
 

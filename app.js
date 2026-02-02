@@ -27,6 +27,8 @@ const wbToday = document.getElementById('wb-today');
 const wbWeek = document.getElementById('wb-week');
 const wbTotal = document.getElementById('wb-total');
 const wbUpdated = document.getElementById('wb-updated');
+const wbChannels = document.getElementById('wb-channels');
+const wbRestart = document.getElementById('wb-restart');
 const wbBar = document.getElementById('wb-bar');
 const wbCompaction = document.getElementById('wb-compaction');
 const wbCompactionIcon = document.getElementById('wb-compaction-icon');
@@ -400,7 +402,39 @@ function updateWhiteboard(stats = {}) {
   wbBar.dataset.level = level;
 }
 
+let currentBuildId = null;
+
+function channelToIcon(c = {}) {
+  const name = (c.name || '').toLowerCase();
+  const base = name.includes('whatsapp') ? '🟢WA'
+    : name.includes('signal') ? '🟣SIG'
+    : name.includes('telegram') ? '🔵TG'
+    : name.includes('discord') ? '🟦DC'
+    : name.includes('slack') ? '🟩SL'
+    : name.includes('google') ? '🟨GC'
+    : '▫️CH';
+
+  const enabled = c.enabled !== false;
+  const state = String(c.state || '').toUpperCase();
+
+  if (!enabled) return `🚫${base}`;
+  if (state.includes('OK') || state.includes('LINKED') || state.includes('ON')) return `✅${base}`;
+  if (state.includes('WARN') || state.includes('ERROR') || state.includes('FAIL')) return `⚠️${base}`;
+  return `…${base}`;
+}
+
 function render(data) {
+  // auto-reload when UI files changed on disk
+  const buildId = data?.ui?.buildId;
+  if (buildId) {
+    if (!currentBuildId) currentBuildId = buildId;
+    else if (currentBuildId !== buildId) {
+      console.log('UI build changed; reloading…', { from: currentBuildId, to: buildId });
+      location.reload();
+      return;
+    }
+  }
+
   const agents = data.agents || [];
   const workingCount = agents.filter(a => a.status === 'working').length;
   hudWorking.textContent = String(workingCount);
@@ -426,6 +460,27 @@ function render(data) {
 
   renderInbox(data.deliverables || []);
   updateWhiteboard(data.stats || {});
+
+  // Channels strip
+  if (wbChannels) {
+    const chans = Array.isArray(data.channels) ? data.channels : [];
+    wbChannels.textContent = chans.length ? chans.map(channelToIcon).join(' ') : '—';
+    wbChannels.title = chans.map(c => `${c.name || 'Channel'}: ${c.state || '—'}${c.detail ? ' — ' + c.detail : ''}`).join('\n');
+  }
+
+  // Restart sentinel
+  if (wbRestart) {
+    const r = data.restart;
+    if (r && r.ts) {
+      const dt = new Date(r.ts);
+      const msg = r.message ? truncate(r.message, 40) : '—';
+      wbRestart.textContent = `${dt.toLocaleTimeString()} · ${String(r.status || '').toUpperCase() || '—'} · ${msg}`;
+      wbRestart.title = JSON.stringify(r, null, 2);
+    } else {
+      wbRestart.textContent = '—';
+      wbRestart.title = '';
+    }
+  }
 }
 
 async function tick() {
