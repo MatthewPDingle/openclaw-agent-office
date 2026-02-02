@@ -180,6 +180,32 @@ def ui_build_id():
     return md5("|".join(parts).encode("utf-8")).hexdigest()[:12]
 
 
+def ui_version():
+    """Human-readable version string.
+
+    Format: AO-YYYY.MM.DD.N (where N is the git commit count for this repo).
+    Falls back to AO-DEV if git isn't available.
+    """
+    try:
+        # repo root is one directory above agent-office
+        repo = str((BASE / "..").resolve())
+        date = subprocess.check_output(
+            ["git", "-C", repo, "log", "-1", "--format=%cd", "--date=format:%Y.%m.%d"],
+            text=True,
+            timeout=2,
+        ).strip()
+        count = subprocess.check_output(
+            ["git", "-C", repo, "rev-list", "--count", "HEAD"],
+            text=True,
+            timeout=2,
+        ).strip()
+        if date and count:
+            return f"AO-{date}.{count}"
+    except Exception:
+        pass
+    return "AO-DEV"
+
+
 def fetch_channel_status_cached(min_interval=30):
     now = time.time()
     if now - _STATUS_CACHE["last_fetch"] < min_interval:
@@ -366,7 +392,7 @@ def assign_positions(agents):
 
 def build_state():
     channels, gateway = fetch_channel_status_cached(min_interval=30)
-    ui = {"buildId": ui_build_id()}
+    ui = {"buildId": ui_build_id(), "version": ui_version()}
     restart = load_restart_sentinel()
 
     if not SESSIONS_PATH.exists():

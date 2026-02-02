@@ -208,8 +208,24 @@ html, body {
 .whiteboard .wb-row {
   display: flex;
   justify-content: space-between;
-  font-size: 16px;
-  margin: 5px 0;
+  gap: 10px;
+  font-size: 15px;
+  margin: 4px 0;
+}
+
+.whiteboard .wb-row span:first-child {
+  min-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.whiteboard .wb-row span:last-child {
+  flex: 1;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .whiteboard .wb-bar {
@@ -292,14 +308,14 @@ html, body {
   top: 34%;
   width: 96px;
   height: 72px;
-  background: url('assets/2026-02-02-18-21-59-printer.png') no-repeat center / contain;
+  background: url('assets/alpha12/2026-02-02-18-21-59-printer-alpha.png') no-repeat center / contain;
 }
 
 .desk {
   position: absolute;
   width: 160px;
   height: 80px;
-  background: url('assets/2026-02-02-18-19-48-desk.png') no-repeat center / contain;
+  background: url('assets/alpha12/2026-02-02-18-19-48-desk-alpha.png') no-repeat center / contain;
   filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
 }
 .d1 { left: 20%; top: 58%; }
@@ -313,7 +329,7 @@ html, body {
   top: 66%;
   width: 210px;
   height: 90px;
-  background: url('assets/2026-02-02-18-20-36-inbox-desk.png') no-repeat center / contain;
+  background: url('assets/alpha12/2026-02-02-18-20-36-inbox-desk-alpha.png') no-repeat center / contain;
   cursor: pointer;
   z-index: 3;
   transition: transform 0.12s ease, filter 0.12s ease;
@@ -348,7 +364,7 @@ html, body {
   position: absolute;
   width: 64px;
   height: 64px;
-  background: url('assets/2026-02-02-18-22-45-plant.png') no-repeat center / contain;
+  background: url('assets/alpha12/2026-02-02-18-22-45-plant-alpha.png') no-repeat center / contain;
   filter: drop-shadow(0 8px 8px rgba(0,0,0,0.25));
 }
 .p1 { left: 9%; top: 48%; }
@@ -360,7 +376,7 @@ html, body {
   top: 68%;
   width: 420px;
   height: 170px;
-  background: url('assets/2026-02-02-18-23-23-rug.png') no-repeat center / contain;
+  background: url('assets/alpha12/2026-02-02-18-23-23-rug-alpha.png') no-repeat center / contain;
   opacity: 0.9;
 }
 

@@ -437,10 +437,13 @@ function render(data) {
     }
   }
 
-  // show current build id on wall sign
+  // show human-readable version on wall sign
   if (buildSign) {
-    buildSign.textContent = buildId ? `build ${buildId}` : 'build —';
-    buildSign.title = buildId ? `Agent Office build ${buildId}` : 'Agent Office build';
+    const version = data?.ui?.version;
+    buildSign.textContent = version ? version : (buildId ? `build ${buildId}` : 'AO-DEV');
+    buildSign.title = version
+      ? `Agent Office ${version}`
+      : (buildId ? `Agent Office build ${buildId}` : 'Agent Office build');
   }
 
   const agents = data.agents || [];
