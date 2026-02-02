@@ -29,7 +29,7 @@ http://localhost:8787
 - **Tool icons** (from recent tool calls where available)
 - **Last message timestamp**
 - **Inbox** (deliverables from `deliverables.json`)
-- **Whiteboard** (context window + token usage from local session data)
+- **Whiteboard** (context window + token usage + monthly spend estimate)
 
 **UI interaction:** hover to see the full detail card, click to pin it open. Click inbox items to open a JRPG‑style dialog.
 

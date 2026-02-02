@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 :root {
   --bg: #0b1020;
@@ -20,7 +20,9 @@ html, body {
   margin: 0;
   background: #070a14;
   color: var(--text);
-  font-family: 'Pixelify Sans', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: 'VT323', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.2;
 }
 
 #office {
@@ -78,7 +80,7 @@ html, body {
   border: 2px solid #2c3b6a;
   border-radius: 10px;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .dot {
@@ -162,27 +164,27 @@ html, body {
   position: absolute;
   right: 5%;
   top: 6%;
-  width: 330px;
-  height: 190px;
+  width: 360px;
+  height: 210px;
   background: #f6f3e9;
   border: 3px solid #3a2d1e;
   border-radius: 8px;
   color: #1f2a44;
-  padding: 10px 12px;
+  padding: 12px 14px;
   box-shadow: 0 12px 20px rgba(0,0,0,0.25);
 }
 
 .whiteboard .wb-title {
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 
 .whiteboard .wb-row {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  margin: 2px 0;
+  font-size: 12px;
+  margin: 3px 0;
 }
 
 .whiteboard .wb-bar {

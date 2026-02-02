@@ -145,6 +145,49 @@ def load_plan():
         }
 
 
+def parse_ts(ts):
+    if not ts:
+        return None
+    try:
+        if ts.endswith("Z"):
+            ts = ts.replace("Z", "+00:00")
+        return datetime.fromisoformat(ts)
+    except Exception:
+        return None
+
+
+def estimate_monthly_spend(sessions):
+    # sum usage.cost.total for current month across session files
+    start = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    total = 0.0
+
+    for key, info in sessions.items():
+        session_file = info.get("sessionFile")
+        if not session_file:
+            continue
+        path = Path(session_file)
+        if not path.exists():
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        obj = json.loads(line)
+                    except Exception:
+                        continue
+                    ts = parse_ts(obj.get("timestamp") or obj.get("message", {}).get("timestamp"))
+                    if ts and ts < start:
+                        continue
+                    usage = obj.get("message", {}).get("usage", {})
+                    cost = usage.get("cost", {}).get("total")
+                    if isinstance(cost, (int, float)):
+                        total += float(cost)
+        except Exception:
+            continue
+
+    return round(total, 2)
+
+
 def build_stats(sessions):
     main = sessions.get("agent:main:main", {})
     context_total = main.get("contextTokens") or 0
@@ -153,6 +196,8 @@ def build_stats(sessions):
     remaining = max(context_total - context_used, 0) if context_total else 0
     updated_at = iso_from_ms(main.get("updatedAt"))
     plan = load_plan()
+
+    est_spend = estimate_monthly_spend(sessions)
 
     return {
         "model": main.get("model", "—"),
@@ -164,7 +209,7 @@ def build_stats(sessions):
         "updatedAt": updated_at,
         "planLabel": plan.get("label", "Plan: $200/mo OpenAI (local estimate)"),
         "monthlyLimitUsd": plan.get("monthlyLimitUsd"),
-        "estimatedSpendUsd": plan.get("estimatedSpendUsd"),
+        "estimatedSpendUsd": est_spend,
     }
 
 

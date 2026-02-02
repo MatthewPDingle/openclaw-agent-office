@@ -1,25 +1,39 @@
 {
-  "updatedAt": "2026-02-02T00:00:00.000Z",
+  "updatedAt": "2026-02-02T06:23:56.923880+00:00",
   "agents": [
     {
       "id": "agent:main:main",
       "name": "Claw",
       "role": "main",
-      "status": "working",
-      "task": "Designing Agent Office UI",
-      "tools": ["write", "edit", "exec"],
-      "lastMessageAt": "2026-02-02T00:00:00.000Z",
-      "pos": {"x": 44, "y": 62}
+      "status": "idle",
+      "task": "Awaiting input",
+      "tools": [
+        "process",
+        "write",
+        "edit",
+        "read",
+        "exec"
+      ],
+      "lastMessageAt": "2026-02-02T06:20:48.308000+00:00",
+      "pos": {
+        "x": 23,
+        "y": 58
+      }
     },
     {
       "id": "agent:main:cron:7148184a-e440-4356-88be-b8e9e666810d",
-      "name": "Scout",
+      "name": "Harbor",
       "role": "cron",
-      "status": "blocked",
-      "task": "Moltbook engage (read-only)",
-      "tools": ["cron"],
-      "lastMessageAt": "2026-02-02T00:00:00.000Z",
-      "pos": {"x": 14, "y": 68}
+      "status": "idle",
+      "task": "Moltbook engage (every 30m, safe + ask before risky)",
+      "tools": [
+        "cron"
+      ],
+      "lastMessageAt": "2026-02-02T05:58:44.947000+00:00",
+      "pos": {
+        "x": 26,
+        "y": 84
+      }
     },
     {
       "id": "agent:main:cron:69f49afb-d3d1-46ca-9586-5a847a743f47",
@@ -27,40 +41,43 @@
       "role": "cron",
       "status": "idle",
       "task": "Moltbook claim/status check",
-      "tools": ["cron"],
-      "lastMessageAt": "2026-02-02T00:00:00.000Z",
-      "pos": {"x": 20, "y": 76}
+      "tools": [
+        "cron"
+      ],
+      "lastMessageAt": "2026-02-02T02:05:32.429000+00:00",
+      "pos": {
+        "x": 18,
+        "y": 78
+      }
     },
     {
       "id": "agent:main:cron:8edbe8a9-abab-446c-a823-e7053f64ea6f",
       "name": "Sprocket",
       "role": "cron",
       "status": "idle",
-      "task": "Daily OpenClaw + AI edge digest",
-      "tools": ["cron"],
-      "lastMessageAt": "2026-02-02T00:00:00.000Z",
-      "pos": {"x": 26, "y": 84}
-    },
-    {
-      "id": "agent:main:subagent:scout",
-      "name": "Scout",
-      "role": "subagent",
-      "status": "idle",
-      "task": "Standing by",
-      "tools": ["web_search"],
-      "lastMessageAt": "2026-02-02T00:00:00.000Z",
-      "pos": {"x": 70, "y": 30}
+      "task": "Daily OpenClaw + AI edge digest (WhatsApp)",
+      "tools": [
+        "cron"
+      ],
+      "lastMessageAt": "2026-02-01T22:30:00.001000+00:00",
+      "pos": {
+        "x": 36,
+        "y": 88
+      }
     }
   ],
   "deliverables": [
     {
       "id": "daily-brief-001",
-      "title": "Daily Brief — OpenClaw + AI Edge",
+      "title": "Daily Brief \u2014 OpenClaw + AI Edge",
       "from": "Sprocket",
       "createdAt": "2026-02-02T09:00:00+10:30",
       "summary": "Release highlights + 2 actions",
       "body": "OpenClaw 2026.1.30 is live. Highlights: CLI completions, per-agent model status, Kimi K2.5 + MiniMax OAuth.\n\nSuggested actions:\n1) Enable shell completion: openclaw completion --help\n2) Try one sub-agent run with explicit file scoping.\n",
-      "tags": ["digest", "openclaw"],
+      "tags": [
+        "digest",
+        "openclaw"
+      ],
       "link": "https://github.com/openclaw/openclaw/releases"
     },
     {
@@ -69,18 +86,21 @@
       "from": "Scout",
       "createdAt": "2026-02-02T10:30:00+10:30",
       "summary": "High-signal posts to track",
-      "body": "Top signal today: skill.md supply-chain risk, proactive background work, and incentives/anti-gaming.\n\nWrite actions still 401 — staying read-only.",
-      "tags": ["moltbook", "security"]
+      "body": "Top signal today: skill.md supply-chain risk, proactive background work, and incentives/anti-gaming.\n\nWrite actions still 401 \u2014 staying read-only.",
+      "tags": [
+        "moltbook",
+        "security"
+      ]
     }
   ],
   "stats": {
     "model": "gpt-5.2-codex",
-    "contextUsed": 180000,
+    "contextUsed": 208861,
     "contextTotal": 400000,
-    "percentUsed": 45,
-    "remainingTokens": 220000,
-    "sessionTokens": 180000,
-    "updatedAt": "2026-02-02T00:00:00.000Z",
+    "percentUsed": 52,
+    "remainingTokens": 191139,
+    "sessionTokens": 208861,
+    "updatedAt": "2026-02-02T06:20:48.308000+00:00",
     "planLabel": "Plan: $200/mo OpenAI (local estimate)",
     "monthlyLimitUsd": 200,
     "estimatedSpendUsd": null
