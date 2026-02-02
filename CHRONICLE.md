@@ -5,6 +5,10 @@ A running dev journal for the JRPG-themed Agent Office UI.
 ## 2026-02-03
 - Project intent clarified by Matt: a fun JRPG-themed UI to watch Claw + all subagents in real time.
 - This is a continual project: iterate features and polish over time, and keep a written chronicle of changes.
+- Added a **context compaction risk indicator** on the whiteboard (🟢/🟡/🟠/🔴) based on current context % used.
+
+### Screenshot
+![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
 
 ## 2026-02-02
 - Initial scaffold present:

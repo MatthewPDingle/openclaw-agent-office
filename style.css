@@ -178,6 +178,7 @@ html, body {
   color: #1f2a44;
   padding: 20px 22px;
   box-shadow: 0 10px 16px rgba(0,0,0,0.2);
+  overflow: hidden;
 }
 
 .whiteboard .wb-title {
@@ -205,8 +206,50 @@ html, body {
 
 .whiteboard .wb-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ffb347, #ff6b4a, #57e389);
   width: 0%;
+  background: #57e389;
+  transition: width 0.35s ease, background 0.2s ease;
+}
+
+.whiteboard .wb-bar-fill[data-level="ok"] { background: #57e389; }
+.whiteboard .wb-bar-fill[data-level="watch"] { background: #ffd166; }
+.whiteboard .wb-bar-fill[data-level="warning"] { background: #ff9f1c; }
+.whiteboard .wb-bar-fill[data-level="danger"] { background: #ff4d4d; animation: pulse 1s ease-in-out infinite; }
+
+.whiteboard .wb-compaction {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(12, 17, 36, 0.12);
+  border: 2px solid rgba(74, 86, 111, 0.35);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2d3953;
+}
+
+.whiteboard .wb-compaction[data-level="danger"] {
+  border-color: rgba(255, 77, 77, 0.7);
+  background: rgba(255, 77, 77, 0.10);
+}
+.whiteboard .wb-compaction[data-level="warning"] {
+  border-color: rgba(255, 159, 28, 0.65);
+  background: rgba(255, 159, 28, 0.10);
+}
+.whiteboard .wb-compaction[data-level="watch"] {
+  border-color: rgba(255, 209, 102, 0.65);
+  background: rgba(255, 209, 102, 0.10);
+}
+
+.whiteboard .wb-compaction-icon { font-size: 16px; }
+
+@keyframes pulse {
+  0%, 100% { filter: saturate(1) brightness(1); }
+  50% { filter: saturate(1.2) brightness(1.15); }
 }
 
 .whiteboard .wb-bar-label {

@@ -28,6 +28,9 @@ const wbWeek = document.getElementById('wb-week');
 const wbTotal = document.getElementById('wb-total');
 const wbUpdated = document.getElementById('wb-updated');
 const wbBar = document.getElementById('wb-bar');
+const wbCompaction = document.getElementById('wb-compaction');
+const wbCompactionIcon = document.getElementById('wb-compaction-icon');
+const wbCompactionText = document.getElementById('wb-compaction-text');
 
 const nodes = new Map();
 let typeTimer = null;
@@ -366,6 +369,35 @@ function updateWhiteboard(stats = {}) {
     : stats.tokensTotal.toLocaleString();
   wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';
   wbBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+
+  // Compaction risk indicator (heuristic): we don't get an explicit "compaction" signal,
+  // so we approximate based on context utilization.
+  //
+  // Thresholds:
+  // - <60%: OK
+  // - 60-79%: WATCH
+  // - 80-89%: WARNING (likely nearing compaction)
+  // - >=90%: DANGER (compaction very likely / imminent)
+  const level = percent >= 90 ? 'danger'
+    : percent >= 80 ? 'warning'
+    : percent >= 60 ? 'watch'
+    : 'ok';
+
+  if (wbCompaction) wbCompaction.dataset.level = level;
+  if (wbCompactionIcon) wbCompactionIcon.textContent =
+    level === 'danger' ? '🔴'
+    : level === 'warning' ? '🟠'
+    : level === 'watch' ? '🟡'
+    : '🟢';
+
+  if (wbCompactionText) wbCompactionText.textContent =
+    level === 'danger' ? 'COMPACTING'
+    : level === 'warning' ? 'SOON'
+    : level === 'watch' ? 'WATCH'
+    : 'OK';
+
+  // Bar color follows the same levels
+  wbBar.dataset.level = level;
 }
 
 function render(data) {
