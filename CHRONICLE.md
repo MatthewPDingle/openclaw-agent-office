@@ -1,0 +1,14 @@
+# Agent Office — Chronicle
+
+A running dev journal for the JRPG-themed Agent Office UI.
+
+## 2026-02-03
+- Project intent clarified by Matt: a fun JRPG-themed UI to watch Claw + all subagents in real time.
+- This is a continual project: iterate features and polish over time, and keep a written chronicle of changes.
+
+## 2026-02-02
+- Initial scaffold present:
+  - `collector.py` generates `state.json` (watch mode updates ~every 2s)
+  - Static UI (`index.html`, `style.css`, `app.js`) renders agents + tool/activity hints
+  - `deliverables.json` and `names.json` support inbox + renames
+  - `assets/` contains background/object sprites and previews
