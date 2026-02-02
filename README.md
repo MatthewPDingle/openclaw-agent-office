@@ -29,6 +29,8 @@ http://localhost:8787
 - **Tool icons** (from recent tool calls where available)
 - **Last message timestamp**
 
+**UI interaction:** hover to see the full detail card, click to pin it open.
+
 ## Rename agents
 Edit `names.json`:
 ```json

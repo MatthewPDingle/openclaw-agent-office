@@ -1,3 +1,6 @@
 {
-  "agent:main:main": "Claw"
+  "agent:main:main": "Claw",
+  "agent:main:cron:7148184a-e440-4356-88be-b8e9e666810d": "Scout",
+  "agent:main:cron:69f49afb-d3d1-46ca-9586-5a847a743f47": "Beacon",
+  "agent:main:cron:8edbe8a9-abab-446c-a823-e7053f64ea6f": "Sprocket"
 }

@@ -26,10 +26,10 @@ NAME_POOL = [
 ]
 
 ZONE_POSITIONS = {
-    "working": [(24, 62), (40, 64), (56, 62), (72, 64), (36, 74), (60, 74)],
-    "idle": [(20, 28), (48, 26), (78, 30), (68, 74), (86, 70), (30, 72)],
-    "blocked": [(12, 50), (88, 50)],
-    "cron": [(10, 38), (14, 46), (18, 54)],
+    "working": [(26, 60), (44, 62), (62, 60), (36, 72), (56, 72), (76, 64)],
+    "idle": [(22, 30), (44, 28), (70, 30), (82, 44), (32, 44), (58, 44)],
+    "blocked": [(12, 52), (88, 52)],
+    "cron": [(14, 64), (20, 74), (26, 84)],
 }
 
 
@@ -118,13 +118,27 @@ def load_cron_jobs():
         return {}, {}
 
 
-def pick_position(agent_id, status, role):
-    zone = "cron" if role == "cron" else status
-    positions = ZONE_POSITIONS.get(zone) or ZONE_POSITIONS["idle"]
-    h = int(md5(agent_id.encode("utf-8")).hexdigest(), 16)
-    base = positions[h % len(positions)]
-    jitter = (h % 7) - 3  # -3..3
-    return {"x": base[0] + jitter, "y": base[1]}
+def assign_positions(agents):
+    # group agents by zone and assign positions without overlap
+    buckets = {"working": [], "idle": [], "blocked": [], "cron": []}
+    for a in agents:
+        zone = "cron" if a.get("role") == "cron" else a.get("status", "idle")
+        if zone not in buckets:
+            zone = "idle"
+        buckets[zone].append(a)
+
+    for zone, group in buckets.items():
+        positions = ZONE_POSITIONS.get(zone) or ZONE_POSITIONS["idle"]
+        group.sort(key=lambda x: x.get("id", ""))
+        for idx, a in enumerate(group):
+            base = positions[idx % len(positions)]
+            row = idx // len(positions)
+            h = int(md5(a.get("id", "").encode("utf-8")).hexdigest(), 16)
+            jitter = (h % 5) - 2  # -2..2
+            a["pos"] = {
+                "x": base[0] + jitter + (row * 6),
+                "y": base[1] + (row * 5),
+            }
 
 
 def build_state():
@@ -157,8 +171,6 @@ def build_state():
             status = "blocked"
         elif age_s < 30:
             status = "working"
-        elif age_s < 120:
-            status = "idle"
         else:
             status = "idle"
 
@@ -186,8 +198,6 @@ def build_state():
         if role == "subagent":
             task = "Sub‑agent task"
 
-        pos = pick_position(key, status, role)
-
         agents.append({
             "id": key,
             "name": name,
@@ -196,8 +206,9 @@ def build_state():
             "task": task,
             "tools": tools,
             "lastMessageAt": last_msg,
-            "pos": pos,
         })
+
+    assign_positions(agents)
 
     return {
         "updatedAt": datetime.now(timezone.utc).isoformat(),

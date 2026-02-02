@@ -27,6 +27,17 @@ const TOOL_ICONS = {
   git: '🌿'
 };
 
+const AVATARS = ['🤖','🧠','🧑‍💻','🛰️','🛠️','🧭','🦊','🦉','🦾','🧩','🧪','🧬'];
+
+function hashCode(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h << 5) - h + str.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h);
+}
+
 function timeAgo(ts) {
   if (!ts) return '—';
   const then = new Date(ts).getTime();
@@ -53,8 +64,8 @@ function pickAvatar(agent) {
   if (agent.avatar) return agent.avatar;
   if (agent.role === 'main') return '🦞';
   if (agent.role === 'cron') return '⏱️';
-  if (agent.role === 'subagent') return '🧑‍💻';
-  return '🤖';
+  const idx = hashCode(agent.id || '') % AVATARS.length;
+  return AVATARS[idx];
 }
 
 function toolsToIcons(tools = []) {
@@ -76,6 +87,15 @@ function createAgentNode(agent) {
   const sprite = document.createElement('div');
   sprite.className = 'sprite';
   sprite.textContent = pickAvatar(agent);
+
+  const label = document.createElement('div');
+  label.className = 'label';
+  const labelDot = document.createElement('span');
+  labelDot.className = 'label-dot';
+  const labelText = document.createElement('span');
+  labelText.className = 'label-text';
+  label.appendChild(labelDot);
+  label.appendChild(labelText);
 
   const card = document.createElement('div');
   card.className = 'card';
@@ -106,6 +126,7 @@ function createAgentNode(agent) {
   card.appendChild(tools);
 
   el.appendChild(sprite);
+  el.appendChild(label);
   el.appendChild(card);
 
   el._name = name;
@@ -113,6 +134,13 @@ function createAgentNode(agent) {
   el._state = state;
   el._last = last;
   el._tools = tools;
+  el._labelText = labelText;
+  el._labelDot = labelDot;
+
+  el.addEventListener('click', () => {
+    for (const n of nodes.values()) n.classList.remove('selected');
+    el.classList.add('selected');
+  });
 
   layer.appendChild(el);
   return el;
@@ -123,6 +151,9 @@ function updateAgentNode(el, agent) {
   el.style.left = `${agent.pos?.x ?? 50}%`;
   el.style.top = `${agent.pos?.y ?? 50}%`;
   el.querySelector('.sprite').textContent = pickAvatar(agent);
+
+  el._labelText.textContent = agent.name || agent.id;
+  el._labelDot.dataset.status = agent.status || 'idle';
 
   el._name.textContent = agent.name || agent.id;
   el._task.textContent = truncate(agent.task || 'Idle');
