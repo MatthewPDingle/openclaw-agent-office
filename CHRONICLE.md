@@ -34,6 +34,7 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Unified floor-prop grounding shadows via CSS vars (consistent “hard” shadow language).
   - Re-anchored wall-side props (printer/cabinet/plants) to the wall/floor seam and ensured they sit above the floor layer.
 - Ensured `#scene` and `#top-ui` explicitly use pixelated image rendering; improved the token spend row tooltip (clarifies Today/Week/Total).
+- Removed deprecated `.whiteboard::before` overlay (board bitmap is fully handled by `<img.prop-img>`).
 
 ### Screenshot
 ![Agent Office — sprint 3, chunk 4](assets/screenshots/2026-02-03-sprint3-chunk4.png)
