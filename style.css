@@ -192,8 +192,7 @@ html, body {
   border-top: 2px solid #2b3b6a;
 }
 
-/* Japanese office props */
-.shoji,
+/* Office props */
 .scroll,
 .whiteboard,
 .cabinet,
@@ -207,15 +206,7 @@ html, body {
   image-rendering: crisp-edges;
 }
 
-.shoji {
-  position: absolute;
-  left: 5%;
-  top: 9%;
-  width: 260px;
-  height: 150px;
-  background: url('assets/alpha12/2026-02-02-18-24-09-shoji-alpha.png') no-repeat center / contain;
-  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18));
-}
+/* Left wall kept clean for FFVI-style UI focus. */
 
 /* Scroll removed: the text was illegible at pixel scale and added visual noise. */
 
@@ -228,7 +219,8 @@ html, body {
   /* Mounted board: tight shadow + frame overlay */
   background: #efe6cf;
   color: #1f2a44;
-  padding: 22px 56px 18px 24px;
+  /* Keep content well inside the bitmap frame. */
+  padding: 28px 64px 22px 28px;
   overflow: hidden;
   z-index: 2;
   display: flex;
@@ -245,7 +237,8 @@ html, body {
   inset: 0;
   background: url('assets/alpha12/2026-02-02-18-25-35-whiteboard-alpha.png') no-repeat center / contain;
   pointer-events: none;
-  z-index: 3;
+  /* The bitmap includes a light "face"; keep it behind text for readability. */
+  z-index: 1;
   opacity: 0.95;
 }
 
@@ -253,7 +246,7 @@ html, body {
   /* subtle inset so text reads and stays in-bounds */
   content: '';
   position: absolute;
-  inset: 12px;
+  inset: 14px;
   border-radius: 0;
   box-shadow: inset 0 0 0 2px rgba(0,0,0,0.12);
   pointer-events: none;
@@ -277,21 +270,41 @@ html, body {
   opacity: 0.65;
 }
 
-.whiteboard > * { position: relative; z-index: 4; }
+.whiteboard > * { position: relative; z-index: 3; }
+
+.whiteboard .wb-panel {
+  margin-top: 6px;
+  max-width: 100%;
+  z-index: 3;
+}
 
 .whiteboard .wb-title {
   font-weight: 700;
   font-size: 16px;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
+}
+
+.whiteboard .wb-panel {
+  /* Inner FFVI-style window panel */
+  padding: 8px 10px;
+  border: 2px solid rgba(214, 177, 90, 0.9);
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,0.35),
+    inset 0 0 0 2px rgba(255, 241, 199, 0.10);
 }
 
 .whiteboard .wb-row {
   display: grid;
-  grid-template-columns: 116px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 8px;
   font-size: 13px;
   margin: 2px 0;
   line-height: 1.15;
+}
+
+.whiteboard .wb-panel .wb-row {
+  /* tighter rows inside the inner panel */
+  margin: 1px 0;
 }
 
 .whiteboard .wb-row span:first-child {
@@ -305,7 +318,7 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-right: 2px;
+  padding-right: 0;
 }
 
 .whiteboard .wb-bar {

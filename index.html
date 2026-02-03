@@ -30,29 +30,33 @@
       </div>
       <div class="floor"></div>
 
-      <!-- Japanese office props -->
-      <div class="shoji"></div>
+      <!-- Office props -->
       <div class="whiteboard">
         <div class="wb-mount" aria-hidden="true"></div>
         <div class="wb-title">SYSTEM WHITEBOARD</div>
-        <div class="wb-row"><span>Model</span><span id="wb-model">—</span></div>
-        <div class="wb-row"><span>Thinking</span><span id="wb-thinking">—</span></div>
-        <div class="wb-row"><span>Context</span><span id="wb-context">—</span></div>
-        <div class="wb-row"><span>Remaining</span><span id="wb-remaining">—</span></div>
-        <div class="wb-row"><span>Session tokens</span><span id="wb-tokens">—</span></div>
-        <div class="wb-row"><span>Tokens today</span><span id="wb-today">—</span></div>
-        <div class="wb-row"><span>Tokens week</span><span id="wb-week">—</span></div>
-        <div class="wb-row"><span>Tokens total</span><span id="wb-total">—</span></div>
-        <div class="wb-row"><span>Updated</span><span id="wb-updated">—</span></div>
-        <div class="wb-row"><span>Channels</span><span id="wb-channels">—</span></div>
-        <div class="wb-row"><span>Last restart</span><span id="wb-restart">—</span></div>
-        <div class="wb-bar-label">Context</div>
-        <div class="wb-bar">
-          <div class="wb-bar-fill" id="wb-bar"></div>
-        </div>
-        <div class="wb-compaction" id="wb-compaction" title="Context compaction risk indicator">
-          <span class="wb-compaction-icon" id="wb-compaction-icon" aria-hidden="true"></span>
-          <span class="wb-compaction-text" id="wb-compaction-text">OK</span>
+
+        <!-- FFVI-ish "window" panel inside the mounted board (keeps text off the frame). -->
+        <div class="wb-panel ui-window">
+          <div class="wb-row"><span>Model</span><span id="wb-model">—</span></div>
+          <div class="wb-row"><span>Thinking</span><span id="wb-thinking">—</span></div>
+          <div class="wb-row"><span>Context</span><span id="wb-context">—</span></div>
+          <div class="wb-row"><span>Remaining</span><span id="wb-remaining">—</span></div>
+          <div class="wb-row"><span>Session tokens</span><span id="wb-tokens">—</span></div>
+          <div class="wb-row"><span>Tokens today</span><span id="wb-today">—</span></div>
+          <div class="wb-row"><span>Tokens week</span><span id="wb-week">—</span></div>
+          <div class="wb-row"><span>Tokens total</span><span id="wb-total">—</span></div>
+          <div class="wb-row"><span>Updated</span><span id="wb-updated">—</span></div>
+          <div class="wb-row"><span>Channels</span><span id="wb-channels">—</span></div>
+          <div class="wb-row"><span>Last restart</span><span id="wb-restart">—</span></div>
+
+          <div class="wb-bar-label">Context</div>
+          <div class="wb-bar">
+            <div class="wb-bar-fill" id="wb-bar"></div>
+          </div>
+          <div class="wb-compaction" id="wb-compaction" title="Context compaction risk indicator">
+            <span class="wb-compaction-icon" id="wb-compaction-icon" aria-hidden="true"></span>
+            <span class="wb-compaction-text" id="wb-compaction-text">OK</span>
+          </div>
         </div>
       </div>
       <div class="cabinet"></div>
