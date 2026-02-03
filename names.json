@@ -5,5 +5,6 @@
   "agent:main:cron:8edbe8a9-abab-446c-a823-e7053f64ea6f": "Sprocket",
   "agent:main:subagent:scout": "Scout",
   "agent:main:subagent:5f0bf37d-4f26-4125-b1ed-1e56565f16ee": "Quill",
-  "agent:main:subagent:df07d73a-a0d3-4b92-8a35-06732f3464ef": "Mosaic"
+  "agent:main:subagent:df07d73a-a0d3-4b92-8a35-06732f3464ef": "Mosaic",
+  "agent:main:subagent:b1ccb6c3-59dc-46d2-8f82-b7b03f0ccb8c": "Rook"
 }
