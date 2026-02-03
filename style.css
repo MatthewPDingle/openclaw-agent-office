@@ -204,6 +204,7 @@ html, body {
   width: 260px;
   height: 150px;
   background: url('assets/alpha12/2026-02-02-18-24-09-shoji-alpha.png') no-repeat center / contain;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18));
 }
 
 .scroll {
@@ -213,6 +214,7 @@ html, body {
   width: 120px;
   height: 140px;
   background: url('assets/alpha12/2026-02-02-18-24-46-scroll-alpha.png') no-repeat center / contain;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18));
 }
 
 .whiteboard {
@@ -371,22 +373,24 @@ html, body {
 
 .cabinet {
   position: absolute;
-  right: 9%;
-  top: 39%;
+  right: 7.5%;
+  top: 40%;
   width: 120px;
   height: 110px;
   background: url('assets/alpha12/2026-02-02-18-21-19-cabinet-alpha.png') no-repeat center / contain;
   z-index: 1;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.22));
 }
 
 .printer {
   position: absolute;
   left: 9%;
-  top: 40%;
+  top: 41%;
   width: 96px;
   height: 72px;
   background: url('assets/alpha12/2026-02-02-18-21-59-printer-alpha.png') no-repeat center / contain;
   z-index: 1;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.22));
 }
 
 .desk {
@@ -397,9 +401,9 @@ html, body {
   filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
 }
 .d1 { left: 22%; top: 60%; }
-.d2 { left: 40%; top: 60%; }
+.d2 { left: 41%; top: 60%; }
 .d3 { left: 22%; top: 72%; }
-.d4 { left: 40%; top: 72%; }
+.d4 { left: 41%; top: 72%; }
 
 .inbox-desk {
   position: absolute;
@@ -445,8 +449,8 @@ html, body {
   background: url('assets/alpha12/2026-02-02-18-22-45-plant-alpha.png') no-repeat center / contain;
   filter: drop-shadow(0 8px 8px rgba(0,0,0,0.25));
 }
-.p1 { left: 9%; top: 48%; }
-.p2 { right: 11%; top: 48%; }
+.p1 { left: 11.5%; top: 49%; }
+.p2 { right: 10%; top: 49%; }
 
 .rug {
   position: absolute;
