@@ -18,6 +18,8 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Updated legend to use FF-style text badges (no emoji) and differentiated working vs online colors.
   - Hardened prop shadows (less blurred, more pixel-like) and de-modernized button hover states.
   - Switched agent idle bob animation to step-based timing for a snappier pixel feel.
+  - Replaced role badge emojis with small text tags (MAIN/CRN/SUB) and replaced tool icons with compact text tags.
+  - Added a subtle hard shadow under the rug and switched inbox hover + agent movement transitions to step-based timing.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
