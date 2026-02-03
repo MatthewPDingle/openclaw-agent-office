@@ -398,7 +398,8 @@ html, body {
   height: 110px;
   background: url('assets/alpha12/2026-02-02-18-21-19-cabinet-alpha.png') no-repeat center / contain;
   z-index: 1;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.22));
+  /* prefer hard, pixel-like shadows (no blur) */
+  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
 
 .printer {
@@ -409,7 +410,7 @@ html, body {
   height: 72px;
   background: url('assets/alpha12/2026-02-02-18-21-59-printer-alpha.png') no-repeat center / contain;
   z-index: 1;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.22));
+  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
 
 .desk {
@@ -417,7 +418,7 @@ html, body {
   width: 160px;
   height: 80px;
   background: url('assets/alpha12/2026-02-02-18-19-48-desk-alpha.png') no-repeat center / contain;
-  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 12px 0 rgba(0,0,0,0.28));
 }
 .d1 { left: 22%; top: 60%; }
 .d2 { left: 41%; top: 60%; }
@@ -434,13 +435,13 @@ html, body {
   cursor: pointer;
   z-index: 3;
   transition: transform 0.12s ease, filter 0.12s ease;
-  filter: drop-shadow(0 10px 10px rgba(0,0,0,0.35));
+  filter: drop-shadow(0 12px 0 rgba(0,0,0,0.30));
 }
 
 .inbox-desk:hover {
   /* keep FF-style: no modern lift/brightness */
   transform: none;
-  filter: drop-shadow(0 12px 12px rgba(0,0,0,0.4));
+  filter: drop-shadow(0 12px 0 rgba(0,0,0,0.30));
 }
 
 .inbox-desk * { pointer-events: none; }
@@ -467,7 +468,7 @@ html, body {
   width: 64px;
   height: 64px;
   background: url('assets/alpha12/2026-02-02-18-22-45-plant-alpha.png') no-repeat center / contain;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.25));
+  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
 .p1 { left: 11.5%; top: 49%; }
 .p2 { right: 10%; top: 49%; }
