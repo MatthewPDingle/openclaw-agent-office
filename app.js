@@ -174,7 +174,7 @@ function createAgentNode(agent) {
 
   const badge = document.createElement('div');
   badge.className = 'badge';
-  badge.textContent = agent.role === 'cron' ? '⏱️' : (agent.role === 'main' ? '🦞' : '🤖');
+  badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
   sprite.appendChild(badge);
 
   const label = document.createElement('div');
@@ -253,7 +253,7 @@ function updateAgentNode(el, agent) {
 
   const seed = hashCode(agent.id || '');
   renderPixelAvatar(el._canvas, seed, agent.role);
-  el._badge.textContent = agent.role === 'cron' ? '⏱️' : (agent.role === 'main' ? '🦞' : '🤖');
+  el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
 
 async function fetchState() {
