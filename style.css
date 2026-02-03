@@ -201,6 +201,7 @@ html, body {
 .inbox-desk,
 .plant,
 .rug {
+  /* only matters for elements that still use CSS backgrounds */
   image-rendering: pixelated;
 }
 
