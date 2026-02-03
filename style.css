@@ -239,7 +239,7 @@ html, body {
   pointer-events: none;
   /* The bitmap includes a light "face"; keep it behind text for readability. */
   z-index: 1;
-  opacity: 0.95;
+  opacity: 0.90;
 }
 
 .whiteboard::after {
