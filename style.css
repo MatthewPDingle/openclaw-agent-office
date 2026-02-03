@@ -41,7 +41,9 @@ html, body {
   background:
     radial-gradient(1200px 600px at 30% -10%, #243a6a 0%, #0b1020 60%),
     repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px);
-  image-rendering: pixelated;
+  /* Don't pixelate the entire page: it makes gradients + UI text look inconsistent.
+     Pixelation is applied only to sprites/props/avatars below. */
+  image-rendering: auto;
 }
 
 #top-ui {
@@ -255,7 +257,8 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.90;
+  /* Keep the bitmap fully opaque to avoid semi-transparent halo artifacts. */
+  opacity: 1;
   z-index: 1;
 }
 
