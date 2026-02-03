@@ -494,7 +494,8 @@ html, body {
 .agent {
   position: absolute;
   transform: translate(-50%, -50%);
-  transition: left 1.2s ease, top 1.2s ease, transform 0.8s ease;
+  /* pixel-ish motion: stepped easing rather than smooth glides */
+  transition: left 1.2s steps(6, end), top 1.2s steps(6, end), transform 0.8s steps(4, end);
   animation: bob 2.8s steps(2, end) infinite;
   cursor: pointer;
 }
