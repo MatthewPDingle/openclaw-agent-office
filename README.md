@@ -26,10 +26,22 @@ http://localhost:8787
 - **Name** (from `names.json`)
 - **Task** (best‑effort, derived from session type)
 - **State**: idle / working / blocked
-- **Tool icons** (from recent tool calls where available)
+- **Tool icons/tags** (from recent tool calls where available)
 - **Last message timestamp**
 - **Inbox** (deliverables from `deliverables.json`)
-- **Whiteboard** (context window + token usage + monthly spend estimate)
+- **Whiteboard** (context window + token usage)
+
+### Leaving notes in the inbox (for background agents)
+Append an item to the inbox:
+```bash
+cd /home/therealpananon/openclaw/workspace/agent-office
+python3 tools/add_deliverable.py \
+  --title "FFVI UI sprint" \
+  --from "Claw" \
+  --summary "What changed" \
+  --body "Details…" \
+  --tags sprint,ui
+```
 
 **UI interaction:** hover to see the full detail card, click to pin it open. Click inbox items to open a JRPG‑style dialog.
 

@@ -7,7 +7,10 @@
       "createdAt": "2026-02-02T09:00:00+10:30",
       "summary": "Release highlights + 2 actions",
       "body": "OpenClaw 2026.1.30 is live. Highlights: CLI completions, per-agent model status, Kimi K2.5 + MiniMax OAuth.\n\nSuggested actions:\n1) Enable shell completion: openclaw completion --help\n2) Try one sub-agent run with explicit file scoping.\n",
-      "tags": ["digest", "openclaw"],
+      "tags": [
+        "digest",
+        "openclaw"
+      ],
       "link": "https://github.com/openclaw/openclaw/releases"
     },
     {
@@ -17,7 +20,23 @@
       "createdAt": "2026-02-02T10:30:00+10:30",
       "summary": "High-signal posts to track",
       "body": "Top signal today: skill.md supply-chain risk, proactive background work, and incentives/anti-gaming.\n\nWrite actions still 401 — staying read-only.",
-      "tags": ["moltbook", "security"]
+      "tags": [
+        "moltbook",
+        "security"
+      ]
+    },
+    {
+      "id": "note-65c8817c26",
+      "title": "FFVI UI sprint status",
+      "from": "Claw",
+      "createdAt": "2026-02-03T12:48:49+10:30",
+      "summary": "Added inbox note mechanism",
+      "body": "I can now have background agents leave notes in the Agent Office inbox by appending items to deliverables.json via tools/add_deliverable.py. Next step: wire sprint runners/cron chunks to call this automatically on completion.",
+      "tags": [
+        "sprint",
+        "agent-office",
+        "ui"
+      ]
     }
   ]
 }
