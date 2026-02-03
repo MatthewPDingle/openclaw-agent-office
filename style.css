@@ -230,6 +230,7 @@ html, body {
 /* Modern JP office wall dressing */
 .wall-window {
   position: absolute;
+  z-index: 1;
   left: 9%;
   top: 18%;
   width: 260px;
@@ -257,8 +258,10 @@ html, body {
 
 .wall-door {
   position: absolute;
+  z-index: 1;
   right: 7.5%;
-  bottom: 4px;
+  /* keep the door fully on the wall (floor overlaps the lower ~10% of the scene) */
+  bottom: 34px;
   width: 180px;
   height: 260px;
   background:
@@ -291,6 +294,7 @@ html, body {
 
 .wall-clock {
   position: absolute;
+  z-index: 1;
   left: 39%;
   top: 14%;
   width: 70px;
@@ -331,6 +335,7 @@ html, body {
 
 .wall-frame {
   position: absolute;
+  z-index: 1;
   left: 56%;
   top: 19%;
   width: 140px;
@@ -354,8 +359,9 @@ html, body {
 
 .wall-calendar {
   position: absolute;
-  left: 18%;
-  top: 12%;
+  z-index: 1;
+  left: 9%;
+  top: 6%;
   width: 92px;
   height: 120px;
   background:
