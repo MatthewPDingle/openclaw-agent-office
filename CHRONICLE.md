@@ -20,6 +20,11 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Switched agent idle bob animation to step-based timing for a snappier pixel feel.
   - Replaced role badge emojis with small text tags (MAIN/CRN/SUB) and replaced tool icons with compact text tags.
   - Added a subtle hard shadow under the rug and switched inbox hover + agent movement transitions to step-based timing.
+  - Fixed rug/desk layering: desks now always render above the semi-transparent rug.
+  - Removed the illegible scroll prop.
+  - Replaced the wall “window” prop with a cleaner left wall (removed shoji).
+  - Whiteboard: converted stats area into an inner FFVI-style panel so text stays away from the board frame; ensured whiteboard renders above agents.
+  - Normalized pixelation across assets by removing crisp-edges overrides.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
