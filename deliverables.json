@@ -100,6 +100,14 @@
         "ui",
         "wrapup"
       ]
+    },
+    {
+      "id": "note-ce68cb0d9d",
+      "title": "AO sprint wrap (60m)",
+      "from": "subagent",
+      "createdAt": "2026-02-03T14:44:58+10:30",
+      "summary": "Whiteboard no-overlap + pixel rendering normalization; removed deprecated overlay; desk shadows unified",
+      "body": "End-of-sprint snapshot (60m wall-clock).\\n\\nCurrent AO build shown in latest screenshot: AO-2026.02.03.104\\n\\nWork completed:\\n- Whiteboard: tightened/compacted stats so text stays within the inner FFVI panel; consolidated Today/Week/Total tokens into a single 'Spend T/W/A' row with tooltip.\\n- Rendering: explicitly pixelated #scene/#top-ui and kept sprite <img> pixelated; removed deprecated whiteboard ::before overlay; ensured whiteboard bitmap is fully opaque to reduce halos.\\n- Shadows/layering: unified hard pixel-style grounding shadows for desks and other floor props; maintained rug under desks; whiteboard stays above agents.\\n\\nConstraints/notes:\\n- No Pillow/ImageMagick available here, so alpha-edge cleanup of source PNGs couldn’t be done; relied on CSS-side mitigations only.\\n\\nArtifacts:\\n- assets/screenshots/latest.png updated throughout; CHRONICLE.md updated with bullets."
     }
   ]
 }
