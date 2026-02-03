@@ -125,64 +125,49 @@ function truncate(str, n = 60) {
   return str.length > n ? str.slice(0, n - 1) + '…' : str;
 }
 
-function renderPixelAvatar(canvas, seed, role) {
+const CAST = [
+  'terra','locke','celes','edgar','sabin','cyan','shadow','setzer','relm','strago',
+  // originals once we run out of cast / want extras
+  'kappa','oni'
+];
+
+const avatarCache = new Map();
+
+function pickCastKey(agent) {
+  if (agent.avatarKey) return agent.avatarKey;
+  // Pick a stable character for each agent id; prefer Claw as Locke-ish field agent.
+  if ((agent.name || '').toLowerCase() === 'claw') return 'locke';
+  const idx = hashCode(agent.id || '') % CAST.length;
+  return CAST[idx];
+}
+
+function getAvatarImage(key) {
+  if (avatarCache.has(key)) return avatarCache.get(key);
+  const img = new Image();
+  img.src = `assets/avatars/${key}.png`;
+  avatarCache.set(key, img);
+  return img;
+}
+
+function renderPixelAvatar(canvas, seed, role, agent) {
   const ctx = canvas.getContext('2d');
-  const rand = mulberry32(seed);
-  const palette = PALETTES[seed % PALETTES.length];
+  const key = pickCastKey(agent || { id: String(seed), role });
+  const img = getAvatarImage(key);
 
   const W = canvas.width;
   const H = canvas.height;
 
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = '#0b1020';
-  ctx.fillRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = false;
 
-  // 16x24 sprite: 8x12 "cells" (2x2 px blocks). Keep symmetry for coherence.
-  const pick = () => palette[Math.floor(rand() * palette.length)];
-  const c1 = pick();
-  const c2 = pick();
-  const c3 = pick();
-
-  // head (top 4 rows of cells)
-  for (let y = 0; y < 4; y++) {
-    for (let x = 0; x < 4; x++) {
-      if (rand() > 0.42) {
-        ctx.fillStyle = (rand() > 0.5 ? c1 : c2);
-        ctx.fillRect(x * 2, y * 2, 2, 2);
-        ctx.fillRect((7 - x) * 2, y * 2, 2, 2);
-      }
-    }
-  }
-
-  // body (middle 6 rows of cells) – slightly denser
-  for (let y = 4; y < 10; y++) {
-    for (let x = 0; x < 4; x++) {
-      if (rand() > 0.30) {
-        ctx.fillStyle = (rand() > 0.6 ? c2 : c3);
-        ctx.fillRect(x * 2, y * 2, 2, 2);
-        ctx.fillRect((7 - x) * 2, y * 2, 2, 2);
-      }
-    }
-  }
-
-  // feet row (last 2 rows of cells) – simple base
-  ctx.fillStyle = '#10163a';
-  ctx.fillRect(4, 22, 8, 2);
-
-  // face details (absolute px; tuned for 16x24)
-  ctx.fillStyle = '#111827';
-  ctx.fillRect(5, 6, 2, 2);
-  ctx.fillRect(9, 6, 2, 2);
-  ctx.fillStyle = '#1f2937';
-  ctx.fillRect(7, 10, 2, 1);
-
-  // role accent (tiny "hat" band)
-  if (role === 'main') {
-    ctx.fillStyle = '#ff6b4a';
-    ctx.fillRect(4, 0, 8, 2);
-  } else if (role === 'cron') {
-    ctx.fillStyle = '#d6b15a';
-    ctx.fillRect(4, 0, 8, 2);
+  // Draw when available; fall back to simple block while loading.
+  if (img.complete && img.naturalWidth) {
+    ctx.drawImage(img, 0, 0, W, H);
+  } else {
+    ctx.fillStyle = '#0f1423';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = role === 'cron' ? '#d6b15a' : (role === 'main' ? '#ff6b4a' : '#4cbaa3');
+    ctx.fillRect(2, 2, W - 4, H - 4);
   }
 }
 
@@ -281,7 +266,7 @@ function updateAgentNode(el, agent) {
   el._tools.textContent = toolsToIcons(agent.tools);
 
   const seed = hashCode(agent.id || '');
-  renderPixelAvatar(el._canvas, seed, agent.role);
+  renderPixelAvatar(el._canvas, seed, agent.role, agent);
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
 
