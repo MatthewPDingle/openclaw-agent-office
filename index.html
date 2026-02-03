@@ -9,7 +9,7 @@
 <body>
   <div id="office">
     <div id="top-ui">
-      <div class="brand">
+      <div class="brand ui-window ui-window--title">
         <div class="logo">🦞</div>
         <div>
           <div class="brand-title">Agent Office</div>
@@ -17,16 +17,16 @@
         </div>
       </div>
       <div class="hud">
-        <div class="hud-item"><span class="dot online"></span> <span id="hud-status">online</span></div>
-        <div class="hud-item">Refresh: <span id="hud-refresh">—</span></div>
-        <div class="hud-item">Working: <span id="hud-working">0</span></div>
-        <div class="hud-item">Inbox: <span id="hud-inbox">0</span></div>
+        <div class="hud-item ui-window ui-window--chip"><span class="dot online"></span> <span id="hud-status">online</span></div>
+        <div class="hud-item ui-window ui-window--chip">Refresh: <span id="hud-refresh">—</span></div>
+        <div class="hud-item ui-window ui-window--chip">Working: <span id="hud-working">0</span></div>
+        <div class="hud-item ui-window ui-window--chip">Inbox: <span id="hud-inbox">0</span></div>
       </div>
     </div>
 
     <div id="scene">
       <div class="wall">
-        <div class="build-sign" id="build-sign" title="Agent Office build id">build —</div>
+        <div class="build-sign ui-window ui-window--chip" id="build-sign" title="Agent Office build id">build —</div>
       </div>
       <div class="floor"></div>
 
@@ -82,7 +82,7 @@
       <div id="agents-layer"></div>
     </div>
 
-    <div id="inbox-panel" class="hidden">
+    <div id="inbox-panel" class="hidden ui-window ui-window--panel">
       <div class="inbox-header">
         <div class="inbox-title">Daily Briefs & Deliverables</div>
         <button id="inbox-close" class="inbox-close">Close</button>
@@ -90,7 +90,7 @@
       <div id="inbox-list" class="inbox-list"></div>
     </div>
 
-    <div id="legend">
+    <div id="legend" class="ui-window ui-window--panel">
       <div class="legend-title">Legend</div>
       <div class="legend-row"><span class="dot online"></span> online</div>
       <div class="legend-row"><span class="dot working"></span> working</div>
@@ -105,7 +105,7 @@
   <!-- JRPG dialog -->
   <div id="jrpg-modal" class="hidden">
     <div class="jrpg-overlay"></div>
-    <div class="jrpg-box">
+    <div class="jrpg-box ui-window ui-window--dialog">
       <div class="jrpg-title" id="jrpg-title">Brief</div>
       <div class="jrpg-from" id="jrpg-from">From: —</div>
       <div class="jrpg-text" id="jrpg-text"></div>
