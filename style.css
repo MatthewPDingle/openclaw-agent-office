@@ -72,6 +72,9 @@ html, body {
   background: #0c1230;
   border: 2px solid rgba(214, 177, 90, 0.9);
   box-shadow: inset 0 0 0 2px rgba(255, 241, 199, 0.10);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
 }
 
 .brand-title { font-size: 22px; font-weight: 700; line-height: 1; }
