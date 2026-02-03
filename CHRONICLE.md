@@ -8,6 +8,9 @@ A running dev journal for the JRPG-themed Agent Office UI.
 - Added a **context compaction risk indicator** on the whiteboard (🟢/🟡/🟠/🔴) based on current context % used.
 - Added **Channels** + **Last restart** lines on the whiteboard.
 - Added **auto-reload**: the page reloads itself when `index.html` / `app.js` / `style.css` changes (via a `ui.buildId` emitted by `collector.py`).
+- UI polish pass: reduced modern/glass feel; sharpened FFVI-ish window frames (crisp borders, less translucency).
+- Whiteboard: tightened layout so values stay within the frame; added simple wall-mount brackets and anchored compaction indicator.
+- Staging: small prop nudges + subtle grounding shadows for wall-hung items and furniture.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
