@@ -26,6 +26,7 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Whiteboard: converted stats area into an inner FFVI-style panel so text stays away from the board frame; ensured whiteboard renders above agents.
   - Normalized pixelation across assets by removing crisp-edges overrides.
 - Further render normalization: removed global `image-rendering: pixelated` (kept pixelation on sprites/props), tightened whiteboard labels (Sess./Today/Week/Total), and made the whiteboard bitmap fully opaque to avoid halo artifacts.
+- Restored hard, pixel-ish grounding shadows under the desks (via `drop-shadow`), matching other props.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
