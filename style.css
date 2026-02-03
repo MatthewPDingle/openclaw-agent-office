@@ -222,7 +222,8 @@ html, body {
   /* Keep content well inside the bitmap frame. */
   padding: 28px 64px 22px 28px;
   overflow: hidden;
-  z-index: 2;
+  /* Keep wall-mounted board in front of agents so sprites don't "walk" on the wall UI. */
+  z-index: 3;
   display: flex;
   flex-direction: column;
   box-shadow:
