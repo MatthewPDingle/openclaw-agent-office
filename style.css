@@ -338,7 +338,7 @@ html, body {
 
 .whiteboard .wb-compaction {
   position: relative;
-  align-self: flex-end;
+  align-self: flex-start;
   margin-top: auto;
   display: inline-flex;
   align-items: center;
