@@ -416,7 +416,6 @@ html, body {
   top: 40%;
   width: 120px;
   height: 110px;
-  background: url('assets/alpha12/2026-02-02-18-21-19-cabinet-alpha.png') no-repeat center / contain;
   z-index: 1;
   /* prefer hard, pixel-like shadows (no blur) */
   filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
@@ -428,7 +427,6 @@ html, body {
   top: 41%;
   width: 96px;
   height: 72px;
-  background: url('assets/alpha12/2026-02-02-18-21-59-printer-alpha.png') no-repeat center / contain;
   z-index: 1;
   filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
@@ -437,8 +435,7 @@ html, body {
   position: absolute;
   width: 160px;
   height: 80px;
-  background: url('assets/alpha12/2026-02-02-18-19-48-desk-alpha.png') no-repeat center / contain;
-  /* ensure desks always render above the rug (so rug alpha never "ghosts" desks) */
+  /* rendered via <img> for crisp pixel scaling */
   z-index: 1;
   filter: drop-shadow(0 12px 0 rgba(0,0,0,0.28));
 }
@@ -453,7 +450,6 @@ html, body {
   top: 66%;
   width: 210px;
   height: 90px;
-  background: url('assets/alpha12/2026-02-02-18-20-36-inbox-desk-alpha.png') no-repeat center / contain;
   cursor: pointer;
   z-index: 3;
   transition: filter 0.12s steps(2, end);
@@ -489,7 +485,6 @@ html, body {
   position: absolute;
   width: 64px;
   height: 64px;
-  background: url('assets/alpha12/2026-02-02-18-22-45-plant-alpha.png') no-repeat center / contain;
   filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
 .p1 { left: 11.5%; top: 49%; }
