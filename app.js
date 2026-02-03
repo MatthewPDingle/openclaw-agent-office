@@ -388,11 +388,8 @@ function updateWhiteboard(stats = {}) {
     : 'ok';
 
   if (wbCompaction) wbCompaction.dataset.level = level;
-  if (wbCompactionIcon) wbCompactionIcon.textContent =
-    level === 'danger' ? '🔴'
-    : level === 'warning' ? '🟠'
-    : level === 'watch' ? '🟡'
-    : '🟢';
+  // Icon is rendered via CSS (pixel dot); keep DOM text empty for consistency.
+  if (wbCompactionIcon) wbCompactionIcon.textContent = '';
 
   if (wbCompactionText) wbCompactionText.textContent =
     level === 'danger' ? 'COMPACTING'
