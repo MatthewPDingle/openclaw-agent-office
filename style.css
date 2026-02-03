@@ -439,10 +439,10 @@ html, body {
   z-index: 1;
   filter: drop-shadow(0 12px 0 rgba(0,0,0,0.28));
 }
-.d1 { left: 22%; top: 60%; }
-.d2 { left: 41%; top: 60%; }
-.d3 { left: 22%; top: 72%; }
-.d4 { left: 41%; top: 72%; }
+.d1 { left: 26%; top: 60%; }
+.d2 { left: 44%; top: 60%; }
+.d3 { left: 26%; top: 72%; }
+.d4 { left: 44%; top: 72%; }
 
 .inbox-desk {
   position: absolute;
@@ -492,10 +492,10 @@ html, body {
 
 .rug {
   position: absolute;
-  left: 30%;
+  left: 29%;
   top: 69%;
-  width: 460px;
-  height: 180px;
+  width: 500px;
+  height: 190px;
   /* rendered via <img> for crisp pixel scaling */
   opacity: 1;
   z-index: 0;
