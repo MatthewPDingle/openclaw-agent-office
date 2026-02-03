@@ -6,5 +6,8 @@
   "agent:main:subagent:scout": "Scout",
   "agent:main:subagent:5f0bf37d-4f26-4125-b1ed-1e56565f16ee": "Quill",
   "agent:main:subagent:df07d73a-a0d3-4b92-8a35-06732f3464ef": "Mosaic",
-  "agent:main:subagent:b1ccb6c3-59dc-46d2-8f82-b7b03f0ccb8c": "Rook"
+  "agent:main:subagent:b1ccb6c3-59dc-46d2-8f82-b7b03f0ccb8c": "Rook",
+  "agent:main:cron:4afc9785-bc6d-417d-979b-56303a3455ce": "Nova",
+  "agent:main:subagent:d40bea15-23de-46c3-a0c9-42e7b55bcff1": "Echo",
+  "agent:main:cron:9433ed63-f75a-41e1-a167-2283c2c9c09d": "Zephyr"
 }
