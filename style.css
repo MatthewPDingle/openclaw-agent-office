@@ -248,14 +248,7 @@ html, body {
     0 0 0 2px rgba(0,0,0,0.28);
 }
 
-.whiteboard::before {
-  /* retired: bitmap now rendered via <img.prop-img> for crisp pixel scaling */
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
+/* whiteboard::before removed (bitmap is rendered via <img.prop-img>) */
 
 .whiteboard > img.prop-img {
   position: absolute;
