@@ -202,7 +202,9 @@ html, body {
 .inbox-desk,
 .plant,
 .rug {
+  /* normalize scaling across browsers */
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .shoji {
@@ -241,7 +243,7 @@ html, body {
   flex-direction: column;
   box-shadow:
     0 6px 0 rgba(0,0,0,0.22),
-    0 12px 16px rgba(0,0,0,0.18),
+    0 12px 0 rgba(0,0,0,0.14),
     0 0 0 2px rgba(0,0,0,0.28);
 }
 
@@ -418,6 +420,8 @@ html, body {
   width: 160px;
   height: 80px;
   background: url('assets/alpha12/2026-02-02-18-19-48-desk-alpha.png') no-repeat center / contain;
+  /* ensure desks always render above the rug (so rug alpha never "ghosts" desks) */
+  z-index: 1;
   filter: drop-shadow(0 12px 0 rgba(0,0,0,0.28));
 }
 .d1 { left: 22%; top: 60%; }
@@ -480,7 +484,8 @@ html, body {
   width: 460px;
   height: 180px;
   background: url('assets/alpha12/2026-02-02-18-23-23-rug-alpha.png') no-repeat center / contain;
-  opacity: 0.92;
+  /* keep only the PNG's native alpha; avoid global opacity that makes layers "see through" */
+  opacity: 1;
   z-index: 0;
   filter: drop-shadow(0 10px 0 rgba(0,0,0,0.16));
 }
@@ -520,6 +525,7 @@ html, body {
   width: 54px;
   height: 54px;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
   border-radius: 6px;
   background: transparent;
 }
