@@ -351,7 +351,9 @@ function openDialog(item) {
   modal.classList.remove('hidden');
   modalTitle.textContent = item.title || 'Brief';
   modalFrom.textContent = `From: ${item.from || 'Unknown'} · ${item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}`;
-  const body = item.body || item.summary || '—';
+  const raw = item.body || item.summary || '—';
+  // Notes written from shell/cron often contain literal "\\n" sequences; render them as real newlines.
+  const body = String(raw).replace(/\\n/g, '\n').replace(/\\t/g, '\t');
   typeText(body);
 
   if (item.link) {
