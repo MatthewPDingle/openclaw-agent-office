@@ -507,9 +507,9 @@ html, body {
   cursor: pointer;
 }
 
-.agent[data-status="working"] { filter: drop-shadow(0 0 10px rgba(72, 255, 179, 0.25)); }
-.agent[data-status="idle"] { filter: drop-shadow(0 0 8px rgba(120, 160, 255, 0.18)); }
-.agent[data-status="blocked"] { filter: drop-shadow(0 0 12px rgba(255, 80, 80, 0.3)); }
+.agent[data-status="working"] { filter: drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 8px 0 rgba(0,0,0,0.18)); }
+.agent[data-status="idle"] { filter: drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 8px 0 rgba(0,0,0,0.16)); }
+.agent[data-status="blocked"] { filter: drop-shadow(0 0 0 rgba(0,0,0,0)) drop-shadow(0 8px 0 rgba(0,0,0,0.18)); }
 
 .sprite {
   width: 64px;
