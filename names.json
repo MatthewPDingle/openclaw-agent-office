@@ -9,5 +9,6 @@
   "agent:main:subagent:b1ccb6c3-59dc-46d2-8f82-b7b03f0ccb8c": "Rook",
   "agent:main:cron:4afc9785-bc6d-417d-979b-56303a3455ce": "Nova",
   "agent:main:subagent:d40bea15-23de-46c3-a0c9-42e7b55bcff1": "Echo",
-  "agent:main:cron:9433ed63-f75a-41e1-a167-2283c2c9c09d": "Zephyr"
+  "agent:main:cron:9433ed63-f75a-41e1-a167-2283c2c9c09d": "Zephyr",
+  "agent:main:cron:7973be5b-d106-488d-a34f-377becb8eff2": "Ivy"
 }
