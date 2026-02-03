@@ -63,6 +63,14 @@
         "ui",
         "ffvi"
       ]
+    },
+    {
+      "id": "note-fd5c57b4a5",
+      "title": "AO sprint progress (~30m)",
+      "from": "subagent",
+      "createdAt": "2026-02-03T14:20:07+10:30",
+      "summary": "Whiteboard no-overlap + pixelation normalization in progress; desk shadows + token spend row compaction",
+      "body": "Current AO build: AO-2026.02.03.97 (see latest screenshot).\\n\\nChanges this sprint so far:\\n- Whiteboard: tightened layout to avoid text/frame overlaps; consolidated Today/Week/Total into single 'Spend T/W/A' row; added tooltip clarification.\\n- Rendering: explicitly pixelated scene/UI; kept sprites crisp; whiteboard bitmap opacity set to 1 to reduce halo artifacts.\\n- Shadows: restored hard pixel grounding shadows under desks.\\n\\nNotes:\\n- Pillow/ImageMagick not available here, so alpha-edge cleanup is done via CSS adjustments only for now."
     }
   ]
 }
