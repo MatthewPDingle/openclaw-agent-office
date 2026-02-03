@@ -217,15 +217,7 @@ html, body {
   filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18));
 }
 
-.scroll {
-  position: absolute;
-  left: 44%;
-  top: 9%;
-  width: 120px;
-  height: 140px;
-  background: url('assets/alpha12/2026-02-02-18-24-46-scroll-alpha.png') no-repeat center / contain;
-  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18));
-}
+/* Scroll removed: the text was illegible at pixel scale and added visual noise. */
 
 .whiteboard {
   position: absolute;
