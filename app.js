@@ -274,9 +274,12 @@ function updateAgentNode(el, agent) {
   const seed = hashCode(agent.id || '');
   renderPixelAvatar(el._canvas, seed, agent.role, agent);
   // Context window life bar
-  const pct = Math.max(0, Math.min(100, agent.compaction?.percentUsed ?? 0));
+  // Life bar is FULL when context is EMPTY; drains as context is used.
+  const used = Math.max(0, Math.min(100, agent.compaction?.percentUsed ?? 0));
+  const pct = 100 - used;
   el._lifeFill.style.width = `${pct}%`;
-  el._lifeFill.dataset.state = (agent.compaction?.needsCompaction ? 'nap' : (pct >= 85 ? 'warn' : 'ok'));
+  // Warn when life is low (context nearly full)
+  el._lifeFill.dataset.state = (agent.compaction?.needsCompaction ? 'nap' : (pct <= 15 ? 'warn' : 'ok'));
 
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
