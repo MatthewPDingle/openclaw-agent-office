@@ -212,7 +212,7 @@ html, body {
 .whiteboard {
   position: absolute;
   right: 3.5%;
-  top: 7.5%;
+  top: 9%;
   width: 420px;
   height: 308px;
   /* Mounted board: tight shadow + frame overlay */
