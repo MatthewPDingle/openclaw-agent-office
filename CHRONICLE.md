@@ -36,7 +36,9 @@ A running dev journal for the JRPG-themed Agent Office UI.
 - Ensured `#scene` and `#top-ui` explicitly use pixelated image rendering; improved the token spend row tooltip (clarifies Today/Week/Total).
 
 ### Screenshot
-![Agent Office — sprint 3, chunk 3](assets/screenshots/2026-02-03-sprint3-chunk3.png)
+![Agent Office — sprint 3, chunk 4](assets/screenshots/2026-02-03-sprint3-chunk4.png)
+
+(Previous: ![Agent Office — sprint 3, chunk 3](assets/screenshots/2026-02-03-sprint3-chunk3.png))
 
 (Older: ![context indicator](assets/screenshots/2026-02-03-context-indicator.svg))
 

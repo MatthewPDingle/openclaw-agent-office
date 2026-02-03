@@ -15,5 +15,6 @@
   "agent:main:cron:68644f11-c7b8-49ee-911e-fee51247716b": "Kite",
   "agent:main:subagent:53c88482-9a0f-4307-a445-32e7e566602d": "Flux",
   "agent:main:cron:5ebd3eac-98b1-4ae8-85c7-63505fb34fd8": "Sage",
-  "agent:main:cron:f01f4985-d94b-4d52-a9b4-20d0591efc48": "Halo"
+  "agent:main:cron:f01f4985-d94b-4d52-a9b4-20d0591efc48": "Halo",
+  "agent:main:cron:be19a6ff-af0b-4246-bd21-65ff8b6b9a32": "Rune"
 }
