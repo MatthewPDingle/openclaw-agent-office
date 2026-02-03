@@ -155,22 +155,24 @@ html, body {
 .wall {
   position: absolute;
   inset: 0 0 45% 0;
-  /* Japanese office vibe: shoji/paper wall with wood lattice (kept slightly moody for FFVI palette). */
+  /* Modern JP office: light painted wall + subtle panel seams, with a faint cool fluorescent wash. */
   background:
-    /* vertical wood posts */
-    repeating-linear-gradient(90deg,
-      rgba(107, 79, 26, 0.22) 0 2px,
-      transparent 2px 168px),
-    /* horizontal lattice */
+    /* panel seams */
     repeating-linear-gradient(0deg,
-      rgba(107, 79, 26, 0.18) 0 2px,
-      transparent 2px 120px),
-    /* subtle paper grain */
+      rgba(0, 0, 0, 0.09) 0 1px,
+      transparent 1px 96px),
+    repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, 0.06) 0 1px,
+      transparent 1px 160px),
+    /* gentle speckle */
     repeating-linear-gradient(45deg,
-      rgba(255, 241, 199, 0.035) 0 1px,
-      transparent 1px 9px),
-    linear-gradient(180deg, rgba(12, 18, 48, 0.18) 0%, rgba(12, 18, 48, 0.42) 100%),
-    linear-gradient(180deg, #f1e6c9 0%, #dbc9a0 100%);
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 11px),
+    /* cool light falloff */
+    radial-gradient(1200px 420px at 50% -120px,
+      rgba(200, 235, 255, 0.22) 0%,
+      rgba(200, 235, 255, 0.00) 70%),
+    linear-gradient(180deg, #e7e2d4 0%, #d8d2c3 100%);
 }
 
 .build-sign {
@@ -187,20 +189,20 @@ html, body {
 .floor {
   position: absolute;
   inset: 45% 0 0 0;
-  /* Tatami + seams (slightly more Japanese office / genkan feel). */
+  /* Modern JP office: vinyl/laminate tiles (less tatami), still readable at pixel scale. */
   background:
-    /* tatami seams */
+    /* tile seams */
     repeating-linear-gradient(90deg,
-      rgba(0,0,0,0.18) 0 2px,
-      transparent 2px 192px),
+      rgba(0,0,0,0.16) 0 2px,
+      transparent 2px 128px),
     repeating-linear-gradient(0deg,
       rgba(0,0,0,0.14) 0 2px,
-      transparent 2px 144px),
-    /* weave */
+      transparent 2px 96px),
+    /* subtle speckle */
     repeating-linear-gradient(45deg,
-      rgba(255,255,255,0.06) 0 1px,
-      transparent 1px 7px),
-    linear-gradient(180deg, var(--tatami) 0%, var(--tatami-dark) 100%);
+      rgba(255,255,255,0.035) 0 1px,
+      transparent 1px 9px),
+    linear-gradient(180deg, #7d7466 0%, #645b50 100%);
   box-shadow: inset 0 12px 24px rgba(0,0,0,0.25);
 }
 
