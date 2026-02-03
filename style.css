@@ -480,8 +480,9 @@ html, body {
   width: 460px;
   height: 180px;
   background: url('assets/alpha12/2026-02-02-18-23-23-rug-alpha.png') no-repeat center / contain;
-  opacity: 0.95;
+  opacity: 0.92;
   z-index: 0;
+  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.16));
 }
 
 #agents-layer {
