@@ -262,11 +262,41 @@ async function fetchState() {
   return res.json();
 }
 
-function renderInbox(items = []) {
-  inboxList.innerHTML = '';
-  hudInbox.textContent = String(items.length);
+const DISMISSED_KEY = 'agentOffice.dismissedDeliverableIds';
 
-  items.forEach((item, idx) => {
+function loadDismissed() {
+  try {
+    const raw = localStorage.getItem(DISMISSED_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveDismissed(set) {
+  try {
+    localStorage.setItem(DISMISSED_KEY, JSON.stringify([...set].slice(-500)));
+  } catch {
+    // ignore
+  }
+}
+
+function dismissDeliverable(id) {
+  if (!id) return;
+  const d = loadDismissed();
+  d.add(id);
+  saveDismissed(d);
+}
+
+function renderInbox(items = []) {
+  const dismissed = loadDismissed();
+  const visible = (items || []).filter(it => !dismissed.has(it.id));
+
+  inboxList.innerHTML = '';
+  hudInbox.textContent = String(visible.length);
+
+  visible.forEach((item, idx) => {
     const el = document.createElement('div');
     el.className = 'inbox-item';
     el.dataset.idx = String(idx);
@@ -283,9 +313,22 @@ function renderInbox(items = []) {
     time.className = 'time';
     time.textContent = item.createdAt ? new Date(item.createdAt).toLocaleString() : '—';
 
+    const dismissBtn = document.createElement('button');
+    dismissBtn.className = 'inbox-dismiss';
+    dismissBtn.type = 'button';
+    dismissBtn.textContent = 'DISMISS';
+    dismissBtn.title = 'Dismiss this note';
+    dismissBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dismissDeliverable(item.id);
+      renderInbox(items);
+    });
+
     el.appendChild(title);
     el.appendChild(from);
     el.appendChild(time);
+    el.appendChild(dismissBtn);
 
     el.addEventListener('click', () => openDialog(item));
     inboxList.appendChild(el);
