@@ -177,6 +177,13 @@ function createAgentNode(agent) {
   const sprite = document.createElement('div');
   sprite.className = 'sprite';
 
+  const life = document.createElement('div');
+  life.className = 'life';
+  const lifeFill = document.createElement('div');
+  lifeFill.className = 'life-fill';
+  life.appendChild(lifeFill);
+  sprite.appendChild(life);
+
   const canvas = document.createElement('canvas');
   canvas.className = 'pixel-avatar';
   // Higher-res sprite head+body for readability.
@@ -239,6 +246,7 @@ function createAgentNode(agent) {
   el._labelDot = labelDot;
   el._canvas = canvas;
   el._badge = badge;
+  el._lifeFill = lifeFill;
 
   el.addEventListener('click', () => {
     for (const n of nodes.values()) n.classList.remove('selected');
@@ -265,6 +273,11 @@ function updateAgentNode(el, agent) {
 
   const seed = hashCode(agent.id || '');
   renderPixelAvatar(el._canvas, seed, agent.role, agent);
+  // Context window life bar
+  const pct = Math.max(0, Math.min(100, agent.compaction?.percentUsed ?? 0));
+  el._lifeFill.style.width = `${pct}%`;
+  el._lifeFill.dataset.state = (agent.compaction?.needsCompaction ? 'nap' : (pct >= 85 ? 'warn' : 'ok'));
+
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
 

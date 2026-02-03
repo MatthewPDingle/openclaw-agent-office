@@ -228,6 +228,63 @@ html, body {
 }
 
 /* Modern JP office wall dressing */
+
+/* Compaction sofa (nap zone) */
+.sofa {
+  position: absolute;
+  right: 6.5%;
+  bottom: 6.5%;
+  width: 240px;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sofa-back {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 10px;
+  height: 38px;
+  background: linear-gradient(180deg, #55606f 0%, #404a57 100%);
+  border: 4px solid rgba(0,0,0,0.55);
+  box-shadow: 0 10px 0 rgba(0,0,0,0.16), inset 0 0 0 3px rgba(255,255,255,0.08);
+}
+
+.sofa-seat {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 42px;
+  height: 44px;
+  background: linear-gradient(180deg, #626d7d 0%, #4b5664 100%);
+  border: 4px solid rgba(0,0,0,0.55);
+  box-shadow: 0 12px 0 rgba(0,0,0,0.18), inset 0 0 0 3px rgba(255,255,255,0.08);
+}
+
+.sofa-arm {
+  position: absolute;
+  top: 34px;
+  width: 28px;
+  height: 54px;
+  background: linear-gradient(180deg, #4e5866 0%, #3d4652 100%);
+  border: 4px solid rgba(0,0,0,0.55);
+  box-shadow: 0 12px 0 rgba(0,0,0,0.18), inset 0 0 0 3px rgba(255,255,255,0.08);
+}
+.sofa-arm.left { left: 0; }
+.sofa-arm.right { right: 0; }
+
+.sofa-leg {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 14px;
+  background: #3a2a22;
+  border: 3px solid rgba(0,0,0,0.45);
+}
+.sofa-leg.l1 { left: 34px; }
+.sofa-leg.l2 { right: 34px; }
+
 .wall-window {
   position: absolute;
   z-index: 1;
@@ -757,6 +814,28 @@ html, body {
   border-radius: 0;
   background: transparent;
 }
+
+/* Context "life" bar above head */
+.life {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 52px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: rgba(15,20,35,0.65);
+  border: 2px solid rgba(0,0,0,0.55);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.06);
+}
+
+.life-fill {
+  height: 100%;
+  width: 0%;
+  background: #4cbaa3;
+}
+
+.life-fill[data-state="warn"] { background: #c9a24a; }
+.life-fill[data-state="nap"] { background: #b64044; }
 
 .badge {
   position: absolute;

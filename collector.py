@@ -32,6 +32,8 @@ ZONE_POSITIONS = {
     "idle": [(24, 58), (44, 56), (66, 58), (82, 62), (32, 70), (58, 70)],
     "blocked": [(14, 60), (88, 60)],
     "cron": [(18, 78), (26, 84), (34, 88)],
+    # "nap" zone: near the sofa (bottom-right)
+    "nap": [(82, 83), (88, 86), (76, 86)],
 }
 
 
@@ -369,9 +371,12 @@ def build_stats(sessions):
 
 
 def assign_positions(agents):
-    buckets = {"working": [], "idle": [], "blocked": [], "cron": []}
+    buckets = {"working": [], "idle": [], "blocked": [], "cron": [], "nap": []}
     for a in agents:
-        zone = "cron" if a.get("role") == "cron" else a.get("status", "idle")
+        if a.get("compaction", {}).get("needsCompaction"):
+            zone = "nap"
+        else:
+            zone = "cron" if a.get("role") == "cron" else a.get("status", "idle")
         if zone not in buckets:
             zone = "idle"
         buckets[zone].append(a)
@@ -459,6 +464,14 @@ def build_state():
         if role == "subagent":
             task = "Sub‑agent task"
 
+        # Per-agent context window "life bar" (best-effort from sessions.json).
+        context_total = info.get("contextTokens") or 0
+        context_used = info.get("totalTokens") or 0
+        percent_used = int(round((context_used / context_total) * 100)) if context_total else 0
+        remaining = max(context_total - context_used, 0) if context_total else 0
+        # Heuristic: if you're very full, you're probably about to compact.
+        needs_compaction = bool(context_total and (percent_used >= 92 or remaining <= 2000))
+
         agents.append({
             "id": key,
             "name": name,
@@ -467,6 +480,13 @@ def build_state():
             "task": task,
             "tools": tools,
             "lastMessageAt": last_msg,
+            "compaction": {
+                "contextUsed": context_used,
+                "contextTotal": context_total,
+                "percentUsed": percent_used,
+                "remainingTokens": remaining,
+                "needsCompaction": needs_compaction,
+            },
         })
 
     assign_positions(agents)
