@@ -11,6 +11,13 @@ A running dev journal for the JRPG-themed Agent Office UI.
 - UI polish pass: reduced modern/glass feel; sharpened FFVI-ish window frames (crisp borders, less translucency).
 - Whiteboard: tightened layout so values stay within the frame; added simple wall-mount brackets and anchored compaction indicator.
 - Staging: small prop nudges + subtle grounding shadows for wall-hung items and furniture.
+- FFVI polish sprint:
+  - Removed modern “lift/slide” hover effects on inbox elements.
+  - Replaced compaction emoji with a pixel-style dot indicator and moved it away from the board’s OK area.
+  - Tightened HUD chip alignment and replaced the lobster emoji with a crisp AO mark.
+  - Updated legend to use FF-style text badges (no emoji) and differentiated working vs online colors.
+  - Hardened prop shadows (less blurred, more pixel-like) and de-modernized button hover states.
+  - Switched agent idle bob animation to step-based timing for a snappier pixel feel.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
