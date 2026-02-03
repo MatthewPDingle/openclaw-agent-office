@@ -40,22 +40,22 @@ const nodes = new Map();
 let typeTimer = null;
 
 const TOOL_ICONS = {
-  web_search: '🔎',
-  web_fetch: '🌐',
-  exec: '🖥️',
-  browser: '🧭',
-  message: '💬',
-  cron: '⏰',
-  read: '📄',
-  write: '📝',
-  edit: '✏️',
-  image: '🖼️',
-  tts: '🔊',
-  sessions_list: '🗂️',
-  nodes: '📡',
-  gateway: '🧰',
-  file: '📁',
-  git: '🌿'
+  web_search: 'WS',
+  web_fetch: 'WF',
+  exec: 'EX',
+  browser: 'BR',
+  message: 'MSG',
+  cron: 'CRN',
+  read: 'RD',
+  write: 'WR',
+  edit: 'ED',
+  image: 'IMG',
+  tts: 'TTS',
+  sessions_list: 'SESS',
+  nodes: 'NODE',
+  gateway: 'GTWY',
+  file: 'FILE',
+  git: 'GIT'
 };
 
 const AVATARS = ['🤖','🧠','🧑‍💻','🛰️','🛠️','🧭','🦊','🦉','🦾','🧩','🧪','🧬'];
@@ -117,8 +117,8 @@ function pickAvatar(agent) {
 
 function toolsToIcons(tools = []) {
   const uniq = [...new Set(tools)].slice(0, 6);
-  if (!uniq.length) return '🛠️';
-  return uniq.map(t => TOOL_ICONS[t] || '🛠️').join(' ');
+  if (!uniq.length) return '—';
+  return uniq.map(t => TOOL_ICONS[t] || String(t).slice(0, 4).toUpperCase()).join(' ');
 }
 
 function truncate(str, n = 60) {
