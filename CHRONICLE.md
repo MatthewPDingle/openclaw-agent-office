@@ -29,6 +29,7 @@ A running dev journal for the JRPG-themed Agent Office UI.
 - Restored hard, pixel-ish grounding shadows under the desks (via `drop-shadow`), matching other props.
 - Re-enabled global `image-rendering: pixelated` for a cohesive retro look (UI + background + sprites).
 - Whiteboard: compacted token spend into a single row (Today/Week/All) to reduce clutter and keep all text within the panel.
+- Whiteboard: nudged board height slightly to give the inner panel more breathing room.
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
