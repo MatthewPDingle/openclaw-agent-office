@@ -74,8 +74,8 @@ html, body {
   box-shadow: inset 0 0 0 2px rgba(255, 241, 199, 0.10);
 }
 
-.brand-title { font-size: 22px; font-weight: 700; }
-.brand-sub { font-size: 15px; color: var(--muted); }
+.brand-title { font-size: 22px; font-weight: 700; line-height: 1; }
+.brand-sub { font-size: 15px; color: var(--muted); line-height: 1; }
 
 .hud {
   display: flex;
@@ -84,8 +84,13 @@ html, body {
 }
 
 .hud-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 10px;
+  min-height: 30px;
   font-size: 16px;
+  line-height: 1;
 }
 
 .dot {
