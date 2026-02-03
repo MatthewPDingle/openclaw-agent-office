@@ -5,6 +5,10 @@
   --muted: #d9cfb8;
   --accent: #d6b15a;
 
+  /* Shadow language: hard “pixel-ish” grounding (no blur). */
+  --shadow-floor: drop-shadow(0 12px 0 rgba(0,0,0,0.24));
+  --shadow-floor-heavy: drop-shadow(0 14px 0 rgba(0,0,0,0.28));
+
   --ff-window: #10163a;
   --ff-window-2: #0c1230;
   --ff-border: #d6b15a;
@@ -419,22 +423,22 @@ html, body {
 .cabinet {
   position: absolute;
   right: 7.5%;
-  top: 40%;
+  /* Anchor against the wall/floor seam (floor starts at 45%). */
+  top: 46.5%;
   width: 120px;
   height: 110px;
-  z-index: 1;
-  /* prefer hard, pixel-like shadows (no blur) */
-  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
+  z-index: 2;
+  filter: var(--shadow-floor);
 }
 
 .printer {
   position: absolute;
   left: 9%;
-  top: 41%;
+  top: 46.5%;
   width: 96px;
   height: 72px;
-  z-index: 1;
-  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
+  z-index: 2;
+  filter: var(--shadow-floor);
 }
 
 .desk {
@@ -443,9 +447,8 @@ html, body {
   height: 80px;
   /* rendered via <img> for crisp pixel scaling */
   z-index: 1;
-  /* Use a hard, pixel-ish grounding shadow; keep blur at 0 via 0px shadow spread.
-     (Drop-shadow can still halo if the source has semi-transparent pixels; watch assets.) */
-  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
+  /* Consistent grounding shadow across all floor props. */
+  filter: var(--shadow-floor);
 }
 .d1 { left: 26%; top: 60%; }
 .d2 { left: 44%; top: 60%; }
@@ -461,13 +464,13 @@ html, body {
   cursor: pointer;
   z-index: 3;
   transition: filter 0.12s steps(2, end);
-  filter: drop-shadow(0 12px 0 rgba(0,0,0,0.30));
+  filter: var(--shadow-floor-heavy);
 }
 
 .inbox-desk:hover {
   /* keep FF-style: no modern lift/brightness */
   transform: none;
-  filter: drop-shadow(0 12px 0 rgba(0,0,0,0.30));
+  filter: var(--shadow-floor-heavy);
 }
 
 .inbox-desk * { pointer-events: none; }
@@ -493,10 +496,11 @@ html, body {
   position: absolute;
   width: 64px;
   height: 64px;
-  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
+  z-index: 2;
+  filter: var(--shadow-floor);
 }
-.p1 { left: 11.5%; top: 49%; }
-.p2 { right: 10%; top: 49%; }
+.p1 { left: 11.5%; top: 49.5%; }
+.p2 { right: 10%; top: 49.5%; }
 
 .rug {
   position: absolute;

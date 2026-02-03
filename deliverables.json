@@ -37,6 +37,19 @@
         "agent-office",
         "ui"
       ]
+    },
+    {
+      "id": "note-4464071475",
+      "title": "Sprint chunk 3/6",
+      "from": "Claw",
+      "createdAt": "2026-02-03T14:07:44+10:30",
+      "summary": "Office staging: coherent prop placement, grounded z-index, unified shadow style",
+      "body": "Changes in this chunk:\\n- Unified floor-prop grounding shadows via CSS vars (hard/pixel-ish).\\n- Nudged wall-side props (printer/cabinet/plants) to sit on the wall/floor seam and raised their z-index above the floor.\\n- Updated screenshot: assets/screenshots/2026-02-03-sprint3-chunk3.png (latest.png updated).\\n\\nNext: continue staging tweaks + any asset fixes that still halo/float.",
+      "tags": [
+        "sprint",
+        "agent-office",
+        "ui"
+      ]
     }
   ]
 }
