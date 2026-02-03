@@ -41,9 +41,8 @@ html, body {
   background:
     radial-gradient(1200px 600px at 30% -10%, #243a6a 0%, #0b1020 60%),
     repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px);
-  /* Don't pixelate the entire page: it makes gradients + UI text look inconsistent.
-     Pixelation is applied only to sprites/props/avatars below. */
-  image-rendering: auto;
+  /* Pixelate the whole scene to keep a cohesive retro look. */
+  image-rendering: pixelated;
 }
 
 #top-ui {
