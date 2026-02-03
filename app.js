@@ -134,11 +134,9 @@ const CAST = [
 const avatarCache = new Map();
 
 function pickCastKey(agent) {
-  if (agent.avatarKey) return agent.avatarKey;
-  // Pick a stable character for each agent id; prefer Claw as Locke-ish field agent.
-  if ((agent.name || '').toLowerCase() === 'claw') return 'locke';
-  const idx = hashCode(agent.id || '') % CAST.length;
-  return CAST[idx];
+  // Sprint phase 1: force a single "gold standard" character while we iterate until PASS.
+  // Once Locke passes, re-enable CAST mapping and roll out to the rest.
+  return 'locke';
 }
 
 function getAvatarImage(key) {
