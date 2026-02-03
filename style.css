@@ -241,14 +241,21 @@ html, body {
 }
 
 .whiteboard::before {
+  /* retired: bitmap now rendered via <img.prop-img> for crisp pixel scaling */
   content: '';
   position: absolute;
   inset: 0;
-  background: url('assets/alpha12/2026-02-02-18-25-35-whiteboard-alpha.png') no-repeat center / contain;
   pointer-events: none;
-  /* The bitmap includes a light "face"; keep it behind text for readability. */
   z-index: 1;
+}
+
+.whiteboard > img.prop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0.90;
+  z-index: 1;
 }
 
 .whiteboard::after {
