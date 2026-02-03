@@ -20,17 +20,21 @@ from PIL import Image
 
 W, H = 16, 24
 
-# A small modern-office-friendly palette (roughly aligned with our house palette)
+# A small modern-office-friendly palette (aligned with our house palette).
+# Avoid pure black/white so sprites sit in the same lighting as the room.
 PAL = {
-    "outline": (0x1E, 0x23, 0x2B),
-    "shadow": (0x2B, 0x32, 0x40),
+    "outline": (0x1E, 0x23, 0x2B),       # dark cool gray (not pure black)
+    "shadow": (0x2B, 0x32, 0x40),        # deep shadow ramp
     "slate": (0x1C, 0x26, 0x3C),
+    "slate_hi": (0x3B, 0x46, 0x60),
     "shirt": (0xE9, 0xED, 0xF2),
+    "shirt_sh": (0xD8, 0xD2, 0xC3),
     "skin1": (0xF2, 0xC7, 0xA8),
     "skin2": (0xDD, 0xA4, 0x87),
     "skin3": (0xB7, 0x7A, 0x63),
     "blk": (0x0F, 0x14, 0x23),
     "mid": (0x6A, 0x6F, 0x78),
+    "mid_sh": (0x3B, 0x3F, 0x46),
     "crimson": (0xB6, 0x40, 0x44),
     "royal": (0x3C, 0x5F, 0xAE),
     "teal": (0x2F, 0x8C, 0x8B),
@@ -103,119 +107,159 @@ def draw(spec: Spec) -> Image.Image:
     o = PAL["outline"]
 
     hair = PAL[spec.hair_base]
-    hair2 = PAL[spec.hair_hi] if spec.hair_hi else None
+    hair_hi = PAL[spec.hair_hi] if spec.hair_hi else PAL.get("slate_hi")
     outfit = PAL[spec.outfit]
+    # pick a sensible shadow tone for outfits
+    outfit_sh = PAL["shirt_sh"] if spec.outfit == "shirt" else (PAL["mid_sh"] if spec.outfit == "mid" else PAL["shadow"])
     accent = PAL[spec.accent]
 
-    # --- silhouette scaffold ---
-    # head box (y 1..9)
+    # --- silhouette scaffold (strong head/torso/legs read) ---
+    # head + hair mass
     rect(im, 5, 2, 11, 9, hair)
-    # hair silhouette tweaks
-    if spec.key in ("terra",):
-        # long hair sides
-        rect(im, 4, 4, 5, 10, hair)
-        rect(im, 11, 4, 12, 10, hair)
-        rect(im, 5, 9, 11, 11, hair)
-        if hair2:
-            rect(im, 6, 3, 7, 8, hair2)
-    if spec.key in ("locke", "sabin"):
-        # spiky top
+
+    # hair silhouette per character
+    if spec.key == "terra":
+        # long hair + ponytail suggestion
+        rect(im, 4, 4, 5, 12, hair)
+        rect(im, 11, 4, 12, 12, hair)
+        rect(im, 6, 9, 10, 12, hair)
+        rect(im, 9, 10, 12, 14, hair)  # ponytail bump right
+        # highlight streak
+        rect(im, 6, 3, 7, 8, hair_hi)
+    elif spec.key == "locke":
+        # messy hair + bandana
+        rect(im, 5, 2, 11, 4, hair)
         px(im, 6, 1, hair); px(im, 8, 1, hair); px(im, 10, 1, hair)
-    if spec.key in ("celes",):
-        # bob shape
+        rect(im, 5, 4, 11, 5, accent)  # bandana stripe
+    elif spec.key == "celes":
+        # blond bob + angled lock
         rect(im, 4, 4, 12, 8, hair)
         rect(im, 5, 8, 11, 10, hair)
-        if hair2:
-            px(im, 10, 4, hair2)
-    if spec.key in ("setzer",):
-        # slicked back
-        rect(im, 5, 2, 11, 3, hair)
-        rect(im, 6, 3, 10, 4, hair)
-    if spec.key in ("relm",):
-        # beret handled later, but give neat hair
-        rect(im, 5, 2, 11, 8, hair)
-    if spec.key in ("cyan",):
-        # topknot
+        px(im, 11, 6, hair_hi)
+    elif spec.key == "edgar":
+        # swept hair + coat vibe
+        rect(im, 5, 2, 11, 4, hair)
+        rect(im, 6, 4, 10, 5, hair)
+        px(im, 10, 1, hair_hi)
+    elif spec.key == "sabin":
+        # broader hair crown + wider shoulders
+        rect(im, 4, 2, 12, 4, hair)
+        px(im, 5, 1, hair); px(im, 8, 1, hair); px(im, 11, 1, hair)
+    elif spec.key == "cyan":
+        # topknot + older vibe
         rect(im, 7, 0, 9, 2, hair)
-    if spec.key in ("shadow",):
+        rect(im, 5, 2, 11, 3, hair)
+    elif spec.key == "shadow":
         # hood dominates
         rect(im, 4, 1, 12, 10, hair)
+        rect(im, 6, 9, 10, 11, hair)
+    elif spec.key == "setzer":
+        # slick + collar
+        rect(im, 5, 2, 11, 3, hair)
+        rect(im, 6, 3, 10, 4, hair)
+    elif spec.key == "relm":
+        # neat hair, beret later
+        rect(im, 5, 2, 11, 8, hair)
+    elif spec.key == "strago":
+        # bushy eyebrows + beard later
+        rect(im, 5, 2, 11, 7, hair)
 
     # face
     rect(im, 6, 5, 10, 8, PAL["skin1"])
-    # eyes (y=6)
-    px(im, 7, 6, o)
-    px(im, 9, 6, o)
-    # mouth
-    px(im, 8, 7, PAL["skin2"])
+    # skin shadow (right side)
+    px(im, 9, 6, PAL["skin2"])
+    px(im, 9, 7, PAL["skin2"])
 
-    # torso (y 9..16)
+    # eyes (y=6)
+    px(im, 7, 6, PAL["blk"])
+    px(im, 9, 6, PAL["blk"])
+
+    # torso (with simple shading)
     rect(im, 5, 10, 11, 17, outfit)
+    rect(im, 10, 11, 11, 17, outfit_sh)  # shadow side strip
     # arms
     rect(im, 4, 11, 5, 15, outfit)
-    rect(im, 11, 11, 12, 15, outfit)
+    rect(im, 11, 11, 12, 15, outfit_sh)
 
-    # legs (y 16..22)
+    # character-specific silhouette tweaks (coat/cape/shoulders)
+    if spec.key in ("edgar", "celes", "setzer"):
+        # long coat / cape hint
+        rect(im, 4, 12, 5, 20, outfit)
+        rect(im, 11, 12, 12, 20, outfit_sh)
+    if spec.key == "sabin":
+        # wider shoulders
+        rect(im, 3, 11, 4, 14, outfit)
+        rect(im, 12, 11, 13, 14, outfit_sh)
+    if spec.key == "shadow":
+        # scarf / collar
+        rect(im, 5, 9, 11, 11, PAL["mid"]) 
+
+    # legs
     rect(im, 6, 17, 8, 22, PAL["shadow"])
     rect(im, 9, 17, 11, 22, PAL["shadow"])
     # shoes
     rect(im, 5, 22, 8, 24, PAL["blk"])
     rect(im, 8, 22, 11, 24, PAL["blk"])
 
-    # accent blocks
+    # props / accessories (signature read)
     if spec.prop == "scarf":
         rect(im, 5, 9, 11, 11, accent)
         px(im, 6, 11, accent); px(im, 10, 11, accent)
-    if spec.prop in ("badge", "lanyard"):
+    elif spec.prop in ("badge", "lanyard"):
         rect(im, 7, 12, 9, 14, accent)
         px(im, 8, 14, accent)
-    if spec.prop == "pin":
-        px(im, 5, 12, accent); px(im, 6, 12, PAL["gold"])
-    if spec.prop == "wrap":
-        rect(im, 4, 14, 5, 16, accent)
-    if spec.prop == "mustache":
-        px(im, 7, 7, o); px(im, 9, 7, o)
-    if spec.prop == "mask":
+    elif spec.prop == "pin":
+        px(im, 5, 12, accent)
+        px(im, 6, 12, PAL["gold"])
+    elif spec.prop == "wrap":
+        rect(im, 4, 15, 5, 17, accent)
+    elif spec.prop == "mustache":
+        px(im, 7, 7, o); px(im, 8, 7, o); px(im, 9, 7, o)
+    elif spec.prop == "mask":
         rect(im, 6, 6, 10, 8, PAL["mid"])
-    if spec.prop == "card":
+    elif spec.prop == "card":
         rect(im, 10, 12, 12, 15, PAL["shirt"])
         px(im, 11, 13, PAL["crimson"])
-    if spec.prop == "beret":
+    elif spec.prop == "beret":
         rect(im, 4, 1, 12, 3, accent)
         rect(im, 5, 0, 11, 1, accent)
-    if spec.prop == "glasses":
-        rect(im, 6, 6, 7, 7, o)
-        rect(im, 9, 6, 10, 7, o)
+    elif spec.prop == "glasses":
+        px(im, 6, 6, o); px(im, 7, 6, o)
+        px(im, 9, 6, o); px(im, 10, 6, o)
         px(im, 8, 6, o)
-    if spec.prop == "mug":
+    elif spec.prop == "mug":
         rect(im, 12, 14, 15, 17, PAL["shirt"])
         px(im, 15, 15, PAL["shirt"])
-    if spec.prop == "clip":
+    elif spec.prop == "clip":
         px(im, 4, 5, PAL["gold"])
 
-    # outline pass (simple): outline the silhouette by checking neighbors
-    # This is intentionally conservative to avoid noisy outlines.
+    # --- outline pass: keep it lighter/less "sticker" ---
+    # Only apply dark outline on shadow-side edges (right/bottom). On lit edges, use shadow ramp.
     data = im.load()
     out = img()
     out.paste(im)
     outd = out.load()
 
     def is_opaque(x, y):
-        if 0 <= x < W and 0 <= y < H:
-            return data[x, y][3] > 0
-        return False
+        return 0 <= x < W and 0 <= y < H and data[x, y][3] > 0
 
     for y in range(H):
         for x in range(W):
             if not is_opaque(x, y):
                 continue
-            # if edge pixel
-            if not (is_opaque(x - 1, y) and is_opaque(x + 1, y) and is_opaque(x, y - 1) and is_opaque(x, y + 1)):
+            # edge detection
+            left = is_opaque(x - 1, y)
+            right = is_opaque(x + 1, y)
+            up = is_opaque(x, y - 1)
+            down = is_opaque(x, y + 1)
+            if left and right and up and down:
+                continue
+            # shadow-side outline
+            if (not right) or (not down):
                 outd[x, y] = o
-
-    # restore interior facial pixels (eyes should stay)
-    px(out, 7, 6, PAL["blk"])
-    px(out, 9, 6, PAL["blk"])
+            # lit-side soft edge
+            elif (not left) or (not up):
+                outd[x, y] = PAL["shadow"]
 
     return out
 
