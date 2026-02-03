@@ -390,8 +390,8 @@ def assign_positions(agents):
             h = int(md5(a.get("id", "").encode("utf-8")).hexdigest(), 16)
             jitter = (h % 5) - 2  # -2..2
             a["pos"] = {
-                "x": base[0] + jitter + (row * 6),
-                "y": base[1] + (row * 5),
+                "x": base[0] + jitter + (row * 8),
+                "y": base[1] + (row * 6),
             }
 
 

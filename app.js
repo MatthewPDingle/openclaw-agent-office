@@ -280,6 +280,9 @@ function updateAgentNode(el, agent) {
   el._lifeFill.style.width = `${pct}%`;
   // Warn when life is low (context nearly full)
   el._lifeFill.dataset.state = (agent.compaction?.needsCompaction ? 'nap' : (pct <= 15 ? 'warn' : 'ok'));
+  const total = agent.compaction?.contextTotal ?? 0;
+  const rem = agent.compaction?.remainingTokens ?? 0;
+  el._lifeFill.title = total ? `Context life: ${pct}% · used ${used}% · remaining ${rem.toLocaleString()} tokens` : `Context life: ${pct}%`;
 
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
@@ -541,7 +544,14 @@ function render(data) {
     }
   }
 
-  renderInbox(data.deliverables || []);
+  const items = Array.isArray(data.deliverables) ? [...data.deliverables] : [];
+  // Newest-first (createdAt desc), fall back to stable order.
+  items.sort((a, b) => {
+    const ta = a?.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const tb = b?.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return (tb - ta) || String(b?.id || '').localeCompare(String(a?.id || ''));
+  });
+  renderInbox(items);
   updateWhiteboard(data.stats || {});
 
   // Channels strip
