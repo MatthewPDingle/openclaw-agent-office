@@ -411,7 +411,7 @@ function updateWhiteboard(stats = {}) {
 
     const fmt = (n) => (n === null || n === undefined) ? '—' : Number(n).toLocaleString();
     wbSpend.textContent = `${fmt(td)} / ${fmt(tw)} / ${fmt(tt)}`;
-    wbSpend.title = 'Today / Week / Total';
+    wbSpend.title = `Today / Week / Total\n${fmt(td)} / ${fmt(tw)} / ${fmt(tt)}`;
   }
 
   wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';

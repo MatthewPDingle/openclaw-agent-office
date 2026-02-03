@@ -45,6 +45,9 @@ html, body {
   image-rendering: pixelated;
 }
 
+/* Ensure crisp pixel scaling where it matters even if browser ignores container hint. */
+#scene, #top-ui { image-rendering: pixelated; }
+
 #top-ui {
   position: absolute;
   top: 14px;
