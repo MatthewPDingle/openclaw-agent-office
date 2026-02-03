@@ -86,6 +86,20 @@
         "assets",
         "ui"
       ]
+    },
+    {
+      "id": "note-f245cf38e7",
+      "title": "Sprint complete",
+      "from": "Claw",
+      "createdAt": "2026-02-03T14:32:24+10:30",
+      "summary": "AO-2026.02.03.106 — FFVI UI+assets sprint wrap-up (latest.png refreshed + final note)",
+      "body": "AO version: AO-2026.02.03.106\n\nKey changes in this sprint:\n- FFVI-ish polish pass: removed modern hover/animation language; stepped timing for movement + idle; tightened frames/badges/tags.\n- Whiteboard improvements: inner panel for stats; compact token spend row; context/compaction indicator; channels + last restart lines.\n- Render + staging normalization: unified shadows; fixed rug/desk layering; prop alignment to wall/floor seam; pixelation strategy.\n- Auto-reload on UI file changes via collector buildId emission.\n\nWhat to improve next:\n- Add a visible build/version source (single place in repo) + show it in the UI/footer.\n- Inbox UX: sort/filter (newest first), mark-read/ack, and allow pinning + dismissing notes.\n- Agent placement: reduce sprite overlap (simple collision / lane system) and add smoother pathing for walks.\n- Export flow: a one-command 'make latest' that updates latest.png + CHRONICLE screenshot links.",
+      "tags": [
+        "sprint",
+        "ffvi",
+        "ui",
+        "wrapup"
+      ]
     }
   ]
 }

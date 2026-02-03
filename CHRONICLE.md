@@ -35,11 +35,15 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Re-anchored wall-side props (printer/cabinet/plants) to the wall/floor seam and ensured they sit above the floor layer.
 - Ensured `#scene` and `#top-ui` explicitly use pixelated image rendering; improved the token spend row tooltip (clarifies Today/Week/Total).
 - Removed deprecated `.whiteboard::before` overlay (board bitmap is fully handled by `<img.prop-img>`).
+- Wrap-up: captured and refreshed `assets/latest.png` so the repo always has a current “what it looks like” snapshot.
+- Wrap-up: added a “Sprint complete” inbox note with AO version, key changes, and next improvements.
 
 ### Screenshot
-![Agent Office — sprint 3, chunk 4](assets/screenshots/2026-02-03-sprint3-chunk4.png)
+![Agent Office — sprint 3, chunk 6 (wrap-up)](assets/screenshots/2026-02-03-sprint3-chunk6.png)
 
-(Previous: ![Agent Office — sprint 3, chunk 3](assets/screenshots/2026-02-03-sprint3-chunk3.png))
+(Previous: ![Agent Office — sprint 3, chunk 4](assets/screenshots/2026-02-03-sprint3-chunk4.png))
+
+(Older: ![Agent Office — sprint 3, chunk 3](assets/screenshots/2026-02-03-sprint3-chunk3.png))
 
 (Older: ![context indicator](assets/screenshots/2026-02-03-context-indicator.svg))
 
