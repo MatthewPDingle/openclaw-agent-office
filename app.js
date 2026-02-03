@@ -128,31 +128,60 @@ function renderPixelAvatar(canvas, seed, role) {
   const ctx = canvas.getContext('2d');
   const rand = mulberry32(seed);
   const palette = PALETTES[seed % PALETTES.length];
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#0b1020';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  for (let y = 0; y < 8; y++) {
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0b1020';
+  ctx.fillRect(0, 0, W, H);
+
+  // 16x24 sprite: 8x12 "cells" (2x2 px blocks). Keep symmetry for coherence.
+  const pick = () => palette[Math.floor(rand() * palette.length)];
+  const c1 = pick();
+  const c2 = pick();
+  const c3 = pick();
+
+  // head (top 4 rows of cells)
+  for (let y = 0; y < 4; y++) {
     for (let x = 0; x < 4; x++) {
-      if (rand() > 0.5) {
-        const color = palette[Math.floor(rand() * palette.length)];
-        ctx.fillStyle = color;
+      if (rand() > 0.42) {
+        ctx.fillStyle = (rand() > 0.5 ? c1 : c2);
         ctx.fillRect(x * 2, y * 2, 2, 2);
         ctx.fillRect((7 - x) * 2, y * 2, 2, 2);
       }
     }
   }
 
-  // eyes + mouth for character feel
-  ctx.fillStyle = '#111827';
-  ctx.fillRect(6, 6, 2, 2);
-  ctx.fillRect(8, 6, 2, 2);
-  ctx.fillStyle = '#1f2937';
-  ctx.fillRect(7, 9, 2, 1);
+  // body (middle 6 rows of cells) – slightly denser
+  for (let y = 4; y < 10; y++) {
+    for (let x = 0; x < 4; x++) {
+      if (rand() > 0.30) {
+        ctx.fillStyle = (rand() > 0.6 ? c2 : c3);
+        ctx.fillRect(x * 2, y * 2, 2, 2);
+        ctx.fillRect((7 - x) * 2, y * 2, 2, 2);
+      }
+    }
+  }
 
+  // feet row (last 2 rows of cells) – simple base
+  ctx.fillStyle = '#10163a';
+  ctx.fillRect(4, 22, 8, 2);
+
+  // face details (absolute px; tuned for 16x24)
+  ctx.fillStyle = '#111827';
+  ctx.fillRect(5, 6, 2, 2);
+  ctx.fillRect(9, 6, 2, 2);
+  ctx.fillStyle = '#1f2937';
+  ctx.fillRect(7, 10, 2, 1);
+
+  // role accent (tiny "hat" band)
   if (role === 'main') {
     ctx.fillStyle = '#ff6b4a';
-    ctx.fillRect(6, 0, 4, 2);
+    ctx.fillRect(4, 0, 8, 2);
+  } else if (role === 'cron') {
+    ctx.fillStyle = '#d6b15a';
+    ctx.fillRect(4, 0, 8, 2);
   }
 }
 
@@ -166,8 +195,9 @@ function createAgentNode(agent) {
 
   const canvas = document.createElement('canvas');
   canvas.className = 'pixel-avatar';
+  // Higher-res sprite head+body for readability.
   canvas.width = 16;
-  canvas.height = 16;
+  canvas.height = 24;
   sprite.appendChild(canvas);
 
   const badge = document.createElement('div');
