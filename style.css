@@ -441,9 +441,9 @@ html, body {
   height: 80px;
   /* rendered via <img> for crisp pixel scaling */
   z-index: 1;
-  /* Drop-shadows can create transparency artifacts on pixel art when positioned/scaled
-     to non-integer pixels; prefer the baked-in sprite shading. */
-  filter: none;
+  /* Use a hard, pixel-ish grounding shadow; keep blur at 0 via 0px shadow spread.
+     (Drop-shadow can still halo if the source has semi-transparent pixels; watch assets.) */
+  filter: drop-shadow(0 10px 0 rgba(0,0,0,0.22));
 }
 .d1 { left: 26%; top: 60%; }
 .d2 { left: 44%; top: 60%; }
