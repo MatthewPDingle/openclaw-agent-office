@@ -27,6 +27,7 @@ A running dev journal for the JRPG-themed Agent Office UI.
   - Normalized pixelation across assets by removing crisp-edges overrides.
 - Further render normalization: removed global `image-rendering: pixelated` (kept pixelation on sprites/props), tightened whiteboard labels (Sess./Today/Week/Total), and made the whiteboard bitmap fully opaque to avoid halo artifacts.
 - Restored hard, pixel-ish grounding shadows under the desks (via `drop-shadow`), matching other props.
+- Re-enabled global `image-rendering: pixelated` for a cohesive retro look (UI + background + sprites).
 
 ### Screenshot
 ![Agent Office — context indicator](assets/screenshots/2026-02-03-context-indicator.svg)
