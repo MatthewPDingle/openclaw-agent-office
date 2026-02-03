@@ -58,11 +58,12 @@ const TOOL_ICONS = {
 
 const AVATARS = ['🤖','🧠','🧑‍💻','🛰️','🛠️','🧭','🦊','🦉','🦾','🧩','🧪','🧬'];
 const PALETTES = [
-  ['#e6e6e6', '#8ed1fc', '#0693e3', '#0b2e59'],
-  ['#f7d794', '#f3a683', '#f19066', '#574b90'],
-  ['#c7ecee', '#7ed6df', '#22a6b3', '#130f40'],
-  ['#f8a5c2', '#f78fb3', '#cf6a87', '#574b90'],
-  ['#badc58', '#6ab04c', '#1e7f5c', '#0a3d62'],
+  // Modern JP office-ish: cool neutrals + restrained accent
+  ['#e7e2d4', '#d8d2c3', '#1c263c', '#50a0dc'],
+  ['#e7e2d4', '#c6bfb0', '#0f1423', '#4cbaa3'],
+  ['#d8d2c3', '#c6bfb0', '#1c263c', '#d6b15a'],
+  ['#e7e2d4', '#c6bfb0', '#0f1423', '#b48a46'],
+  ['#d8d2c3', '#9b9080', '#1c263c', '#50a0dc'],
 ];
 
 function mulberry32(a) {
