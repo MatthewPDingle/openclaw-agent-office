@@ -203,7 +203,6 @@ html, body {
 .rug {
   /* normalize scaling across browsers */
   image-rendering: pixelated;
-  image-rendering: crisp-edges;
 }
 
 /* Left wall kept clean for FFVI-style UI focus. */
@@ -531,7 +530,6 @@ html, body {
   width: 54px;
   height: 54px;
   image-rendering: pixelated;
-  image-rendering: crisp-edges;
   border-radius: 6px;
   background: transparent;
 }
