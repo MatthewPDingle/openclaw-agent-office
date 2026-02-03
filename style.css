@@ -105,7 +105,7 @@ html, body {
   box-shadow: 0 0 0 2px rgba(0,0,0,0.35);
 }
 .dot.online { background: #57e389; }
-.dot.working { background: #57e389; }
+.dot.working { background: #ffd166; }
 .dot.idle { background: #6aa2ff; }
 .dot.blocked { background: #ff6b6b; }
 
@@ -561,7 +561,7 @@ html, body {
   background: #6aa2ff;
 }
 
-.agent[data-status="working"] .label-dot { background: #57e389; }
+.agent[data-status="working"] .label-dot { background: #ffd166; }
 .agent[data-status="blocked"] .label-dot { background: #ff6b6b; }
 
 .card {
