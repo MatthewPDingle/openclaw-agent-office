@@ -25,9 +25,7 @@ const wbThinking = document.getElementById('wb-thinking');
 const wbContext = document.getElementById('wb-context');
 const wbRemaining = document.getElementById('wb-remaining');
 const wbTokens = document.getElementById('wb-tokens');
-const wbToday = document.getElementById('wb-today');
-const wbWeek = document.getElementById('wb-week');
-const wbTotal = document.getElementById('wb-total');
+const wbSpend = document.getElementById('wb-spend');
 const wbUpdated = document.getElementById('wb-updated');
 const wbChannels = document.getElementById('wb-channels');
 const wbRestart = document.getElementById('wb-restart');
@@ -405,15 +403,17 @@ function updateWhiteboard(stats = {}) {
   wbContext.textContent = total ? `${used.toLocaleString()} / ${total.toLocaleString()} (${percent}%)` : '—';
   wbRemaining.textContent = total ? remaining.toLocaleString() : '—';
   wbTokens.textContent = tokens ? tokens.toLocaleString() : '—';
-  if (wbToday) wbToday.textContent = (stats.tokensDaily === null || stats.tokensDaily === undefined)
-    ? '—'
-    : stats.tokensDaily.toLocaleString();
-  if (wbWeek) wbWeek.textContent = (stats.tokensWeekly === null || stats.tokensWeekly === undefined)
-    ? '—'
-    : stats.tokensWeekly.toLocaleString();
-  if (wbTotal) wbTotal.textContent = (stats.tokensTotal === null || stats.tokensTotal === undefined)
-    ? '—'
-    : stats.tokensTotal.toLocaleString();
+
+  if (wbSpend) {
+    const td = stats.tokensDaily;
+    const tw = stats.tokensWeekly;
+    const tt = stats.tokensTotal;
+
+    const fmt = (n) => (n === null || n === undefined) ? '—' : Number(n).toLocaleString();
+    wbSpend.textContent = `${fmt(td)} / ${fmt(tw)} / ${fmt(tt)}`;
+    wbSpend.title = 'Today / Week / Total';
+  }
+
   wbUpdated.textContent = stats.updatedAt ? new Date(stats.updatedAt).toLocaleTimeString() : '—';
   wbBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
 
