@@ -6,18 +6,34 @@ Goal: make “1h sprint” mean **1 hour** by having a durable backlog and a sup
 - `agent-office/backlog.json` — task list
 - `agent-office/tools/backlog.py` — CLI to claim/complete tasks
 
-## How to run a timed sprint (manual supervisor pattern)
-This is the reliable pattern with current OpenClaw semantics:
+## How to run a timed sprint (5m tick supervisor)
 
-1) Decide duration + who is running:
-- duration: 60m / 120m / etc.
-- who: `Claw` or `subagent-name`
+### 1) Start the sprint
+```bash
+cd /home/therealpananon/openclaw/workspace/agent-office
+./tools/sprint.py start --minutes 60 --tick 5 --who Claw --tag ui
+```
 
-2) Loop until end time:
-- `./tools/backlog.py next --who Claw` → returns a task id (or `NO_TASK`)
-- Work the task (make commits + screenshots)
-- `./tools/backlog.py done <id>`
-- Repeat
+### 2) Every ~5 minutes: take a tick
+```bash
+./tools/sprint.py tick
+```
+This claims the next backlog item (by priority, optionally filtered by tag) and records it in `sprint-state.json`.
+
+### 3) Work the claimed task
+- Make changes
+- Update `assets/screenshots/latest.png`
+- Commit
+- Mark done:
+```bash
+./tools/backlog.py done <task-id>
+```
+
+### 4) Check status / stop
+```bash
+./tools/sprint.py status
+./tools/sprint.py stop
+```
 
 ## Design notes
 - We avoid relying on a single LLM turn “waiting” until the end time.
