@@ -10,7 +10,7 @@ const inboxList = document.getElementById('inbox-list');
 const inboxPanel = document.getElementById('inbox-panel');
 const inboxDesk = document.getElementById('inbox-desk');
 const inboxClose = document.getElementById('inbox-close');
-const inboxClear = document.getElementById('inbox-clear');
+// Clear-dismissed button removed; per-item dismiss auto-clears.
 
 const backlogCabinet = document.getElementById('backlog-cabinet');
 const backlogPanel = document.getElementById('backlog-panel');
@@ -604,12 +604,7 @@ function clearDismissed() {
   }
 }
 
-if (inboxClear) inboxClear.addEventListener('click', (e) => {
-  e.preventDefault();
-  clearDismissed();
-  // Re-render on next tick() since renderInbox uses the current state snapshot.
-  tick();
-});
+// inboxClear handler removed.
 
 // keyboard shortcut: I to toggle inbox, B to toggle backlog
 window.addEventListener('keydown', (e) => {
