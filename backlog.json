@@ -5,44 +5,142 @@
       "id": "labels-auto-hide-smart",
       "title": "Improve label auto-hide: keep selected visible; reduce jitter; add overlap avoidance",
       "priority": 80,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui",
         "agents"
       ],
-      "notes": "Current label hiding helps but still crowds. Consider selection pin + gentle stagger."
+      "notes": "Current label hiding helps but still crowds. Consider selection pin + gentle stagger.",
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T16:33:46+10:30",
+      "history": [
+        {
+          "at": "2026-02-04T13:21:27+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T13:21:34+10:30",
+          "event": "unblock"
+        },
+        {
+          "at": "2026-02-04T16:33:46+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T16:34:56+10:30",
+          "event": "done"
+        }
+      ],
+      "doneAt": "2026-02-04T16:34:56+10:30"
     },
     {
       "id": "nap-state-visual",
       "title": "Make nap state obvious: Zzz bubble + dim sprite + NAP tag",
       "priority": 75,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui",
         "compaction"
       ],
-      "notes": "When needsCompaction, agent goes to sofa. Add visual feedback."
+      "notes": "When needsCompaction, agent goes to sofa. Add visual feedback.",
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T16:35:03+10:30",
+      "history": [
+        {
+          "at": "2026-02-04T16:35:03+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T16:36:27+10:30",
+          "event": "done"
+        }
+      ],
+      "doneAt": "2026-02-04T16:36:27+10:30"
     },
     {
       "id": "life-bar-legend",
       "title": "Add legend entry for context life bar + thresholds",
       "priority": 60,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui"
       ],
-      "notes": "Explain that full = empty context; warn low = near full; red = nap/compaction."
+      "notes": "Explain that full = empty context; warn low = near full; red = nap/compaction.",
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T16:36:33+10:30",
+      "history": [
+        {
+          "at": "2026-02-04T16:36:33+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T16:37:19+10:30",
+          "event": "done"
+        }
+      ],
+      "doneAt": "2026-02-04T16:37:19+10:30"
     },
     {
       "id": "inbox-ux-mark-read",
       "title": "Inbox: mark-read vs dismiss; add counters for unread",
       "priority": 55,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui",
         "inbox"
       ],
-      "notes": "We have dismiss + clear dismissed; consider a separate read/unread state stored in localStorage."
+      "notes": "We have dismiss + clear dismissed; consider a separate read/unread state stored in localStorage.",
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T16:37:24+10:30",
+      "history": [
+        {
+          "at": "2026-02-04T16:37:24+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T16:38:36+10:30",
+          "event": "done"
+        }
+      ],
+      "doneAt": "2026-02-04T16:38:36+10:30"
+    },
+    {
+      "id": "legend-minimal-status",
+      "title": "Legend: shrink to just 4 status colors",
+      "priority": 70,
+      "status": "todo",
+      "tags": [
+        "ui"
+      ],
+      "notes": "Done = legend only shows online/working/idle/blocked. Remove CRN/MAIN/SUB + context life + needs compaction rows.",
+      "history": [
+        {
+          "at": "2026-02-04T17:36:43+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "blocked-tooltip-reason",
+      "title": "Blocked subagent tooltip shows block reason",
+      "priority": 75,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "agents"
+      ],
+      "notes": "Done = when agent.status=blocked, show reason (from agent data) in tooltip/title or card. Need to plumb reason from collector sessions.",
+      "history": [
+        {
+          "at": "2026-02-04T17:36:43+10:30",
+          "event": "add"
+        }
+      ]
     }
   ]
 }
