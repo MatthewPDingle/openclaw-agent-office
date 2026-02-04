@@ -292,9 +292,12 @@ function updateAgentNode(el, agent) {
 
   const total = agent.compaction?.contextTotal ?? 0;
   const rem = agent.compaction?.remainingTokens ?? 0;
-  el._lifeFill.title = total
+  const lifeTitle = total
     ? `Context life: ${pct}% · used ${used}% · remaining ${rem.toLocaleString()} tokens`
     : `Context life: ${pct}%`;
+  el._lifeFill.title = lifeTitle;
+  // Also attach to sprite for easier hover targeting.
+  if (el._canvas) el._canvas.title = lifeTitle;
 
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }

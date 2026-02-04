@@ -198,6 +198,14 @@
       "createdAt": "2026-02-04T12:03:58+10:30",
       "summary": "",
       "body": "- Added label auto-hide when labels collide (keeps scene readable with many agents); labels return on hover/selection.\\n- Added nap/compaction visual: dimmed sprite + floating 'Zzz' bubble when needsCompaction.\\n- Improved inverted life bar readability with subtle tick marks + legend entries for life and Zzz.\\n- Updated latest screenshot."
+    },
+    {
+      "id": "note-c758d6f129",
+      "title": "Life bar UX: hover numeric + legend hint",
+      "from": "subagent",
+      "createdAt": "2026-02-04T12:05:33+10:30",
+      "summary": "",
+      "body": "- Life bar tooltip now also attached to the avatar sprite (easier to hover) and includes numeric % + remaining tokens when available.\\n- Legend text updated to hint hover-for-% on context life.\\n- Updated latest screenshot."
     }
   ]
 }
