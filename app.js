@@ -324,6 +324,7 @@ async function fetchState() {
 }
 
 const DISMISSED_KEY = 'agentOffice.dismissedDeliverableIds';
+const READ_KEY = 'agentOffice.readDeliverableIds';
 
 function loadDismissed() {
   try {
@@ -333,6 +334,32 @@ function loadDismissed() {
   } catch {
     return new Set();
   }
+}
+
+function loadRead() {
+  try {
+    const raw = localStorage.getItem(READ_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveRead(set) {
+  try {
+    localStorage.setItem(READ_KEY, JSON.stringify([...set].slice(-1000)));
+  } catch {
+    // ignore
+  }
+}
+
+function markRead(id) {
+  if (!id) return;
+  const r = loadRead();
+  if (r.has(id)) return;
+  r.add(id);
+  saveRead(r);
 }
 
 function saveDismissed(set) {
@@ -352,14 +379,17 @@ function dismissDeliverable(id) {
 
 function renderInbox(items = []) {
   const dismissed = loadDismissed();
+  const read = loadRead();
   const visible = (items || []).filter(it => !dismissed.has(it.id));
+  const unreadCount = visible.filter(it => !read.has(it.id)).length;
 
   inboxList.innerHTML = '';
-  hudInbox.textContent = String(visible.length);
+  hudInbox.textContent = String(unreadCount);
 
   visible.forEach((item, idx) => {
     const el = document.createElement('div');
     el.className = 'inbox-item';
+    if (!read.has(item.id)) el.classList.add('unread');
     el.dataset.idx = String(idx);
 
     const title = document.createElement('div');
@@ -391,7 +421,12 @@ function renderInbox(items = []) {
     el.appendChild(time);
     el.appendChild(dismissBtn);
 
-    el.addEventListener('click', () => openDialog(item));
+    el.addEventListener('click', () => {
+      markRead(item.id);
+      openDialog(item);
+      // Update styling + HUD count immediately.
+      renderInbox(items);
+    });
     inboxList.appendChild(el);
   });
 }

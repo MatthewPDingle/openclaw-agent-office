@@ -1101,6 +1101,12 @@ html, body {
 }
 .inbox-item:hover { filter: brightness(1.06); }
 
+.inbox-item.unread {
+  border-color: rgba(255, 241, 199, 0.95);
+}
+
+.inbox-item.unread .title { font-weight: 800; }
+
 .inbox-dismiss {
   position: absolute;
   right: 8px;
