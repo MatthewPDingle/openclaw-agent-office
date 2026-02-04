@@ -455,7 +455,8 @@ function layoutLabels() {
   };
 
   // Highest priority first; lower priority labels will be hidden when they collide.
-  agents.sort((a, b) => priority(b) - priority(a));
+  // Tie-break by id for stability (prevents label hide jitter).
+  agents.sort((a, b) => (priority(b) - priority(a)) || String(a.dataset.id || '').localeCompare(String(b.dataset.id || '')));
 
   const kept = [];
   for (const el of agents) {
