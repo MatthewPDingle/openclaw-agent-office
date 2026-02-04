@@ -31,14 +31,27 @@ cd /home/therealpananon/openclaw/workspace/agent-office
 # list tasks
 ./tools/backlog.py list
 ./tools/backlog.py list --status todo
+./tools/backlog.py list --tag ui
+./tools/backlog.py list --claimedBy Claw
 
-# claim next task
+# add a task
+./tools/backlog.py add --id life-bar-legend \
+  --title "Add legend entry for context life bar" \
+  --priority 60 \
+  --tags ui,agents \
+  --notes "Done = legend explains full=empty; warn threshold; screenshot updated"
+
+# edit / reprioritize
+./tools/backlog.py edit life-bar-legend --priority 65 --notes "Tighten copy + include nap red"
+./tools/backlog.py repri life-bar-legend --priority 70
+
+# assign / claim next
+./tools/backlog.py assign life-bar-legend --who Claw
 ./tools/backlog.py next --who Claw
+./tools/backlog.py next --who Claw --tag ui
 
-# mark done
-./tools/backlog.py done labels-auto-hide-smart
-
-# block/unblock
-./tools/backlog.py skip labels-auto-hide-smart --reason "needs design decision"
-./tools/backlog.py unblock labels-auto-hide-smart
+# done / block / unblock
+./tools/backlog.py done life-bar-legend
+./tools/backlog.py skip life-bar-legend --reason "needs decision"
+./tools/backlog.py unblock life-bar-legend
 ```
