@@ -47,6 +47,12 @@ A running dev journal for the JRPG-themed Agent Office UI.
 
 (Older: ![context indicator](assets/screenshots/2026-02-03-context-indicator.svg))
 
+## 2026-02-04
+- UI polish: auto-hide agent name labels when they overlap (restored on hover/selection) to reduce crowding.
+- Nap/compaction UX: show a floating “Zzz” bubble + dim the avatar when `needsCompaction`.
+- Life bar UX: improved readability with subtle tick marks, added legend entries, and expanded hover tooltip (% + remaining tokens; attached to sprite for easier hover).
+- Inbox UX: added “Clear dismissed” button to reset locally dismissed deliverables.
+
 ## 2026-02-02
 - Initial scaffold present:
   - `collector.py` generates `state.json` (watch mode updates ~every 2s)
