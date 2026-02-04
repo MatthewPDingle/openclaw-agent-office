@@ -108,6 +108,96 @@
       "createdAt": "2026-02-03T14:44:58+10:30",
       "summary": "Whiteboard no-overlap + pixel rendering normalization; removed deprecated overlay; desk shadows unified",
       "body": "End-of-sprint snapshot (60m wall-clock).\\n\\nCurrent AO build shown in latest screenshot: AO-2026.02.03.104\\n\\nWork completed:\\n- Whiteboard: tightened/compacted stats so text stays within the inner FFVI panel; consolidated Today/Week/Total tokens into a single 'Spend T/W/A' row with tooltip.\\n- Rendering: explicitly pixelated #scene/#top-ui and kept sprite <img> pixelated; removed deprecated whiteboard ::before overlay; ensured whiteboard bitmap is fully opaque to reduce halos.\\n- Shadows/layering: unified hard pixel-style grounding shadows for desks and other floor props; maintained rug under desks; whiteboard stays above agents.\\n\\nConstraints/notes:\\n- No Pillow/ImageMagick available here, so alpha-edge cleanup of source PNGs couldn’t be done; relied on CSS-side mitigations only.\\n\\nArtifacts:\\n- assets/screenshots/latest.png updated throughout; CHRONICLE.md updated with bullets."
+    },
+    {
+      "id": "note-14fba72de0",
+      "title": "Pixel pipeline sprint started",
+      "from": "Claw",
+      "createdAt": "2026-02-03T16:04:55+10:30",
+      "summary": "Switched to v3 palette-quantized props; upgraded avatars to 16x24",
+      "body": "I started a 2-hour asset consistency sprint.\n\nFirst pass:\n- Generated a v3 set of key props by palette-quantizing the existing alpha12 sprites into a single house palette (assets/v3/*-alpha.png).\n- Updated the scene to use these v3 props.\n- Redesigned agent avatars from 16x16 to 16x24 (more readable head/body) while keeping deterministic per-agent variation.\n\nNext: build true redraws (not just quantize) for desks/rug/whiteboard + matching wall dressing; add pipeline scripts so new props are 1-command reproducible.",
+      "tags": [
+        "sprint",
+        "pixel",
+        "agent-office"
+      ]
+    },
+    {
+      "id": "note-70932de75a",
+      "title": "Sprint direction locked: modern JP office",
+      "from": "Claw",
+      "createdAt": "2026-02-03T16:15:26+10:30",
+      "summary": "Updated house palette toward modern Japanese office neutrals; re-quantized v3 props; tuned avatar colors",
+      "body": "Direction set: modern Japanese office.\n\nDid:\n- Updated the house palette (skills/pixel-pipeline/assets/palettes/agent-office.gpl) to cool/neutral office tones with restrained accents.\n- Re-quantized the v3 prop set (assets/v3/*.png) against the new palette for consistency.\n- Tuned avatar palettes to match the modern office vibe.\n\nNext (in the 2h sprint): start true redraws (not just quantize) for the desk/rug/whiteboard + wall dressing, keeping the same palette.",
+      "tags": [
+        "sprint",
+        "pixel",
+        "agent-office",
+        "theme"
+      ]
+    },
+    {
+      "id": "note-67a4821867",
+      "title": "FFVI cast avatars v1 (16x24)",
+      "from": "Claw",
+      "createdAt": "2026-02-03T17:24:39+10:30",
+      "summary": "Replaced procedural noise avatars with named FFVI-cast-inspired sprites + 2 originals",
+      "body": "Implemented a first real pass at FFVI-cast-inspired avatars at 16x24.\n\n- Added sprite PNGs: terra/locke/celes/edgar/sabin/cyan/shadow/setzer/relm/strago + originals (kappa/oni).\n- Switched Agent Office avatar rendering from procedural noise to loading these sprites.\n- Kept it office-friendly: shared outline/shading language + restrained accents.\n\nNext: run strict art critique and iterate silhouettes/accessories until it genuinely reads as the FFVI cast.",
+      "tags": [
+        "sprint",
+        "pixel",
+        "avatars",
+        "ffvi"
+      ]
+    },
+    {
+      "id": "note-64f10e0689",
+      "title": "Avatar sprint: v2 silhouettes",
+      "from": "Claw",
+      "createdAt": "2026-02-03T17:29:50+10:30",
+      "summary": "Stronger FFVI-like silhouettes + selective outlining; added floor contact shadow under sprites",
+      "body": "Iteration v2:\n- Rebuilt the 16x24 avatar generator to produce real head/hair/torso/legs silhouettes per character (Terra/Locke/Celes/etc).\n- Switched from heavy full-outline to selective shadow-side outline (lit edges softened) to reduce sticker look.\n- Added a consistent floor contact shadow under each sprite.\n\nNext: wait for critic round 3; then refine the top failing cues (hair/accessories/capes) until PASS.",
+      "tags": [
+        "sprint",
+        "avatars",
+        "pixel",
+        "ffvi"
+      ]
+    },
+    {
+      "id": "note-a805f1af8f",
+      "title": "Avatar sprint: Locke gold-standard started",
+      "from": "Claw",
+      "createdAt": "2026-02-03T18:27:30+10:30",
+      "summary": "Created a Locke-inspired 16x24 sprite sheet (front/left/right × idle/step1/step2) and forced all agents to use it while we iterate to PASS",
+      "body": "Phase 1 approach (quality-first): build one gold-standard character and get it to PASS strict review before scaling to the full cast.\\n\\nDone:\\n- Generated locke-sheet.png (3 directions × 3 frames) + locke.png (idle/front).\\n- Forced all agents to temporarily use Locke so we can judge readability in the real scene.\\n- Updated latest.png.\\n\\nNext: iterate silhouette/outline/palette until the critic passes, then roll the template out to Terra/Celes/etc and re-enable cast mapping.",
+      "tags": [
+        "sprint",
+        "avatars",
+        "pixel",
+        "ffvi"
+      ]
+    },
+    {
+      "id": "note-3901b58d75",
+      "title": "App polish sprint",
+      "from": "Claw",
+      "createdAt": "2026-02-03T20:26:38+10:30",
+      "summary": "Inbox sorting + better context life bar UX + less crowding",
+      "body": "Polish pass:\n- Inbox now sorts newest-first by createdAt.\n- Context life bar shows a tooltip with life %, used %, and remaining tokens.\n- Slightly increased spacing in the position allocator to reduce crowding/overlap.\n\nNext candidates if you want me to keep going: (1) hide labels until hover when crowded, (2) mark nap state explicitly, (3) compacted-context detection from OpenClaw restart-sentinel or session events (if available).",
+      "tags": [
+        "sprint",
+        "agent-office",
+        "ui"
+      ]
+    },
+    {
+      "id": "note-da78864249",
+      "title": "UI polish: label auto-hide + nap indicator",
+      "from": "subagent",
+      "createdAt": "2026-02-04T12:03:58+10:30",
+      "summary": "",
+      "body": "- Added label auto-hide when labels collide (keeps scene readable with many agents); labels return on hover/selection.\\n- Added nap/compaction visual: dimmed sprite + floating 'Zzz' bubble when needsCompaction.\\n- Improved inverted life bar readability with subtle tick marks + legend entries for life and Zzz.\\n- Updated latest screenshot."
     }
   ]
 }

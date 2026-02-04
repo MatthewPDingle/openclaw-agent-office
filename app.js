@@ -191,6 +191,11 @@ function createAgentNode(agent) {
   canvas.height = 24;
   sprite.appendChild(canvas);
 
+  const zzz = document.createElement('div');
+  zzz.className = 'zzz';
+  zzz.textContent = 'Zzz';
+  sprite.appendChild(zzz);
+
   const badge = document.createElement('div');
   badge.className = 'badge';
   badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
@@ -245,6 +250,7 @@ function createAgentNode(agent) {
   el._labelText = labelText;
   el._labelDot = labelDot;
   el._canvas = canvas;
+  el._zzz = zzz;
   el._badge = badge;
   el._lifeFill = lifeFill;
 
@@ -279,10 +285,16 @@ function updateAgentNode(el, agent) {
   const pct = 100 - used;
   el._lifeFill.style.width = `${pct}%`;
   // Warn when life is low (context nearly full)
-  el._lifeFill.dataset.state = (agent.compaction?.needsCompaction ? 'nap' : (pct <= 15 ? 'warn' : 'ok'));
+  const needsNap = !!agent.compaction?.needsCompaction;
+  el._lifeFill.dataset.state = (needsNap ? 'nap' : (pct <= 15 ? 'warn' : 'ok'));
+  el.dataset.nap = needsNap ? 'true' : 'false';
+  if (el._zzz) el._zzz.style.display = needsNap ? 'block' : 'none';
+
   const total = agent.compaction?.contextTotal ?? 0;
   const rem = agent.compaction?.remainingTokens ?? 0;
-  el._lifeFill.title = total ? `Context life: ${pct}% · used ${used}% · remaining ${rem.toLocaleString()} tokens` : `Context life: ${pct}%`;
+  el._lifeFill.title = total
+    ? `Context life: ${pct}% · used ${used}% · remaining ${rem.toLocaleString()} tokens`
+    : `Context life: ${pct}%`;
 
   el._badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
 }
@@ -364,6 +376,52 @@ function renderInbox(items = []) {
     el.addEventListener('click', () => openDialog(item));
     inboxList.appendChild(el);
   });
+}
+
+function intersects(a, b) {
+  return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+}
+
+function layoutLabels() {
+  const agents = [...nodes.values()];
+  // Clear prior hiding; we'll reapply based on overlap.
+  for (const el of agents) el.classList.remove('label-hidden');
+
+  // Keep selected and hovered readable.
+  const priority = (el) => {
+    const role = el.querySelector('.badge')?.textContent || '';
+    const roleP = role === 'MAIN' ? 3 : (role === 'SUB' ? 2 : 1);
+    const st = el.dataset.status || 'idle';
+    const stP = st === 'working' ? 3 : (st === 'blocked' ? 2 : 1);
+    return roleP * 10 + stP;
+  };
+
+  // Highest priority first; lower priority labels will be hidden when they collide.
+  agents.sort((a, b) => priority(b) - priority(a));
+
+  const kept = [];
+  for (const el of agents) {
+    if (el.classList.contains('selected')) {
+      kept.push(el);
+      continue;
+    }
+
+    const label = el.querySelector('.label');
+    if (!label) continue;
+    const r = label.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+
+    let collide = false;
+    for (const k of kept) {
+      const kl = k.querySelector('.label');
+      if (!kl) continue;
+      const kr = kl.getBoundingClientRect();
+      if (intersects(r, kr)) { collide = true; break; }
+    }
+
+    if (collide) el.classList.add('label-hidden');
+    else kept.push(el);
+  }
 }
 
 function typeText(text) {
@@ -543,6 +601,9 @@ function render(data) {
       nodes.delete(id);
     }
   }
+
+  // After DOM positions settle, hide labels that are colliding (keeps scene readable with many agents).
+  requestAnimationFrame(layoutLabels);
 
   const items = Array.isArray(data.deliverables) ? [...data.deliverables] : [];
   // Newest-first (createdAt desc), fall back to stable order.

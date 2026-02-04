@@ -18,5 +18,11 @@
   "agent:main:cron:f01f4985-d94b-4d52-a9b4-20d0591efc48": "Halo",
   "agent:main:cron:be19a6ff-af0b-4246-bd21-65ff8b6b9a32": "Rune",
   "agent:main:cron:7927ef58-c298-472d-a131-842a3ab991af": "Atlas",
-  "agent:main:cron:73d56fc2-8dee-49f7-836b-8479d77fb5cc": "Beryl"
+  "agent:main:cron:73d56fc2-8dee-49f7-836b-8479d77fb5cc": "Beryl",
+  "agent:main:subagent:ff6dea44-e578-4900-9f7d-496cf289d3c1": "Dock",
+  "agent:main:subagent:d741ca0a-1f29-4126-8a99-f74e9b4f0298": "Marsh",
+  "agent:main:subagent:88fa7d6f-d5a4-4035-80db-e86d59709874": "Agent-23",
+  "agent:main:subagent:037d19a6-6109-4115-a0d4-719c2ab533e3": "Agent-24",
+  "agent:main:subagent:cfe5b97a-8cb1-4b22-8cc7-163cab2d478a": "Agent-25",
+  "agent:main:subagent:d8a2a3fb-de46-4640-a346-2c22be5e2df0": "Agent-26"
 }
