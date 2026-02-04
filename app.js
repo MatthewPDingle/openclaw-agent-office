@@ -405,6 +405,7 @@ function layoutLabels() {
 
   const kept = [];
   for (const el of agents) {
+    // Never hide the selected agent's label.
     if (el.classList.contains('selected')) {
       kept.push(el);
       continue;
@@ -412,6 +413,13 @@ function layoutLabels() {
 
     const label = el.querySelector('.label');
     if (!label) continue;
+
+    // Keep labels visible for hovered agents.
+    if (el.matches(':hover')) {
+      kept.push(el);
+      continue;
+    }
+
     const r = label.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
 
