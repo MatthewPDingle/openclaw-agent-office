@@ -280,6 +280,24 @@
           "event": "add"
         }
       ]
+    },
+    {
+      "id": "avatar-flash-rectangles",
+      "title": "Bug: avatars briefly render as colored rectangles before sprite loads",
+      "priority": 74,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "bug",
+        "avatars"
+      ],
+      "notes": "Repro: occasionally on refresh/tick, avatars show solid colored blocks for a moment. Likely fallback path in renderPixelAvatar when image not loaded. Done = preload sprite sheets + draw last-known frame until ready; no flashing.",
+      "history": [
+        {
+          "at": "2026-02-04T19:29:14+10:30",
+          "event": "add"
+        }
+      ]
     }
   ]
 }
