@@ -141,6 +141,127 @@
           "event": "add"
         }
       ]
+    },
+    {
+      "id": "agents-idle-pruning",
+      "title": "Agents: reduce stale idle agents (hide/archive)",
+      "priority": 78,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "collector",
+        "agents"
+      ],
+      "notes": "Investigate why old subagents persist. Done = collector marks stale agents + UI hides/collapses after threshold (e.g., lastMessageAt > 2h or day) with a toggle to show archived.",
+      "history": [
+        {
+          "at": "2026-02-04T17:41:22+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "plants-overlap-props",
+      "title": "Props: fix pot plants overlapping printer/cabinet",
+      "priority": 55,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "props"
+      ],
+      "notes": "Done = plants repositioned (and/or scaled) so they do not collide with printer/cabinet; screenshot.",
+      "history": [
+        {
+          "at": "2026-02-04T17:41:32+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "door-floating-fix",
+      "title": "Props: door should sit on wall (not floating in room)",
+      "priority": 60,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "props"
+      ],
+      "notes": "Done = door anchored to wall plane with correct z-index/shadow; no floor collision.",
+      "history": [
+        {
+          "at": "2026-02-04T17:41:40+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "wall-windows-layout",
+      "title": "Wall dressing: windowed office wall + reposition clock/art/calendar",
+      "priority": 72,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "props"
+      ],
+      "notes": "Done = wall has multiple windows like an office; existing wall items positioned coherently; avoid overlaps.",
+      "history": [
+        {
+          "at": "2026-02-04T17:41:47+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "inbox-remove-clear-dismissed",
+      "title": "Inbox: remove Clear dismissed button",
+      "priority": 50,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "inbox"
+      ],
+      "notes": "Done = remove button + related code; dismiss remains per-item and effectively clears.",
+      "history": [
+        {
+          "at": "2026-02-04T17:41:53+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "inbox-desk-green-light",
+      "title": "Desk indicator light: green when inbox has unread >0 else gray",
+      "priority": 68,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "inbox",
+        "props"
+      ],
+      "notes": "Done = desk prop light toggles based on unread count; match pixel style; screenshot.",
+      "history": [
+        {
+          "at": "2026-02-04T17:42:08+10:30",
+          "event": "add"
+        }
+      ]
+    },
+    {
+      "id": "idle-agent-puttering",
+      "title": "Idle animation: agents putter about when idle",
+      "priority": 65,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "agents"
+      ],
+      "notes": "Done = idle agents slowly wander within bounds / subtle movement; no overlap jitter; respects nap zone.",
+      "history": [
+        {
+          "at": "2026-02-04T17:42:13+10:30",
+          "event": "add"
+        }
+      ]
     }
   ]
 }
