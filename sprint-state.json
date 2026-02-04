@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "startedAt": "2026-02-04T16:33:41+10:30",
+  "startedAtMs": 1770185021302,
+  "endAt": "2026-02-04T18:33:41+10:30",
+  "endAtMs": 1770192221302,
+  "tickMinutes": 5,
+  "who": "Claw",
+  "tag": "ui",
+  "ticks": [
+    {
+      "at": "2026-02-04T16:33:46+10:30",
+      "atMs": 1770185026021,
+      "tick": 1,
+      "taskId": "labels-auto-hide-smart"
+    },
+    {
+      "at": "2026-02-04T16:35:03+10:30",
+      "atMs": 1770185103415,
+      "tick": 2,
+      "taskId": "nap-state-visual"
+    },
+    {
+      "at": "2026-02-04T16:36:33+10:30",
+      "atMs": 1770185193326,
+      "tick": 3,
+      "taskId": "life-bar-legend"
+    },
+    {
+      "at": "2026-02-04T16:37:24+10:30",
+      "atMs": 1770185244623,
+      "tick": 4,
+      "taskId": "inbox-ux-mark-read"
+    }
+  ]
+}
