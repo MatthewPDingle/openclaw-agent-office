@@ -75,7 +75,7 @@
           </div>
         </div>
       </div>
-      <div class="cabinet"><img class="prop-img" src="assets/v3/cabinet-alpha.png" alt="" aria-hidden="true" /></div>
+      <div class="cabinet" id="backlog-cabinet"><img class="prop-img" src="assets/v3/cabinet-alpha.png" alt="" aria-hidden="true" /><div class="cabinet-sign">TASKS</div></div>
       <div class="printer"><img class="prop-img" src="assets/v3/printer-alpha.png" alt="" aria-hidden="true" /></div>
 
       <!-- desks -->
@@ -114,6 +114,17 @@
         </div>
       </div>
       <div id="inbox-list" class="inbox-list"></div>
+    </div>
+
+    <div id="backlog-panel" class="hidden ui-window ui-window--panel">
+      <div class="inbox-header">
+        <div class="inbox-title">Backlog</div>
+        <div class="inbox-actions">
+          <button id="backlog-close" class="inbox-close">Close</button>
+        </div>
+      </div>
+      <div class="backlog-meta" id="backlog-meta">—</div>
+      <div id="backlog-list" class="inbox-list"></div>
     </div>
 
     <div id="legend" class="ui-window ui-window--panel">

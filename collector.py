@@ -18,6 +18,7 @@ STATE_PATH = BASE / "state.json"
 NAMES_PATH = BASE / "names.json"
 DELIVERABLES_PATH = BASE / "deliverables.json"
 PLAN_PATH = BASE / "plan.json"
+BACKLOG_PATH = BASE / "backlog.json"
 SESSIONS_PATH = Path.home() / ".openclaw/agents/main/sessions/sessions.json"
 RESTART_SENTINEL_PATH = Path.home() / ".openclaw/restart-sentinel.json"
 
@@ -128,6 +129,16 @@ def load_deliverables():
         return data.get("items", []) if isinstance(data, dict) else data
     except Exception:
         return []
+
+
+def load_backlog():
+    if not BACKLOG_PATH.exists():
+        return {"version": 1, "tasks": []}
+    try:
+        with open(BACKLOG_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"version": 1, "tasks": []}
 
 
 def load_plan():
@@ -495,6 +506,7 @@ def build_state():
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "agents": agents,
         "deliverables": load_deliverables(),
+        "backlog": load_backlog(),
         "stats": build_stats(sessions),
         "channels": channels,
         "gateway": gateway,

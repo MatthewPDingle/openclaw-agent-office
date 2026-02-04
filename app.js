@@ -382,6 +382,54 @@ function renderInbox(items = []) {
   });
 }
 
+function renderBacklog(backlog = { tasks: [] }) {
+  if (!backlogList || !backlogMeta) return;
+  const tasks = Array.isArray(backlog.tasks) ? backlog.tasks : [];
+  const counts = {
+    todo: tasks.filter(t => (t.status || 'todo') === 'todo').length,
+    doing: tasks.filter(t => t.status === 'doing').length,
+    blocked: tasks.filter(t => t.status === 'blocked').length,
+    done: tasks.filter(t => t.status === 'done').length,
+  };
+  backlogMeta.textContent = `todo ${counts.todo} · doing ${counts.doing} · blocked ${counts.blocked} · done ${counts.done}`;
+
+  const visible = [...tasks].sort((a, b) => {
+    const pa = Number(a?.priority ?? 0);
+    const pb = Number(b?.priority ?? 0);
+    if (pb !== pa) return pb - pa;
+    return String(a?.id || '').localeCompare(String(b?.id || ''));
+  });
+
+  backlogList.innerHTML = '';
+  visible.forEach((t) => {
+    const el = document.createElement('div');
+    el.className = 'inbox-item backlog-item';
+
+    const title = document.createElement('div');
+    title.className = 'title';
+    title.textContent = t.title || t.id || 'Task';
+
+    const from = document.createElement('div');
+    from.className = 'from';
+    const status = (t.status || 'todo').toUpperCase();
+    const pri = Number(t.priority ?? 0);
+    const who = t.claimedBy ? ` · ${t.claimedBy}` : '';
+    from.textContent = `${status} · pri ${pri}${who}`;
+
+    const time = document.createElement('div');
+    time.className = 'time';
+    const tags = Array.isArray(t.tags) && t.tags.length ? `Tags: ${t.tags.join(', ')}` : '';
+    time.textContent = tags;
+
+    el.appendChild(title);
+    el.appendChild(from);
+    el.appendChild(time);
+
+    el.title = t.notes || '';
+    backlogList.appendChild(el);
+  });
+}
+
 function intersects(a, b) {
   return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
 }
@@ -484,8 +532,19 @@ function closeInbox() {
   inboxPanel.classList.add('hidden');
 }
 
+function openBacklog() {
+  if (!backlogPanel) return;
+  backlogPanel.classList.remove('hidden');
+}
+function closeBacklog() {
+  if (!backlogPanel) return;
+  backlogPanel.classList.add('hidden');
+}
+
 if (inboxDesk) inboxDesk.addEventListener('click', openInbox);
 if (inboxClose) inboxClose.addEventListener('click', closeInbox);
+if (backlogCabinet) backlogCabinet.addEventListener('click', openBacklog);
+if (backlogClose) backlogClose.addEventListener('click', closeBacklog);
 
 function clearDismissed() {
   try {
@@ -502,11 +561,16 @@ if (inboxClear) inboxClear.addEventListener('click', (e) => {
   tick();
 });
 
-// keyboard shortcut: I to toggle inbox
+// keyboard shortcut: I to toggle inbox, B to toggle backlog
 window.addEventListener('keydown', (e) => {
-  if (e.key.toLowerCase() === 'i') {
+  const k = e.key.toLowerCase();
+  if (k === 'i') {
     if (inboxPanel.classList.contains('hidden')) openInbox();
     else closeInbox();
+  }
+  if (k === 'b') {
+    if (backlogPanel?.classList.contains('hidden')) openBacklog();
+    else closeBacklog();
   }
 });
 
@@ -640,6 +704,7 @@ function render(data) {
     return (tb - ta) || String(b?.id || '').localeCompare(String(a?.id || ''));
   });
   renderInbox(items);
+  renderBacklog(data.backlog || { tasks: [] });
   updateWhiteboard(data.stats || {});
 
   // Channels strip
