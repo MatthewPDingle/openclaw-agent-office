@@ -113,7 +113,7 @@
       "id": "legend-minimal-status",
       "title": "Legend: shrink to just 4 status colors",
       "priority": 70,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui"
       ],
@@ -122,8 +122,20 @@
         {
           "at": "2026-02-04T17:36:43+10:30",
           "event": "add"
+        },
+        {
+          "at": "2026-02-04T20:03:48+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T20:06:25+10:30",
+          "event": "done"
         }
-      ]
+      ],
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T20:03:48+10:30",
+      "doneAt": "2026-02-04T20:06:25+10:30"
     },
     {
       "id": "blocked-tooltip-reason",
@@ -215,7 +227,7 @@
       "id": "inbox-remove-clear-dismissed",
       "title": "Inbox: remove Clear dismissed button",
       "priority": 50,
-      "status": "todo",
+      "status": "done",
       "tags": [
         "ui",
         "inbox"
@@ -225,8 +237,20 @@
         {
           "at": "2026-02-04T17:41:53+10:30",
           "event": "add"
+        },
+        {
+          "at": "2026-02-04T20:03:48+10:30",
+          "event": "claim",
+          "who": "Claw"
+        },
+        {
+          "at": "2026-02-04T20:06:25+10:30",
+          "event": "done"
         }
-      ]
+      ],
+      "claimedBy": "Claw",
+      "claimedAt": "2026-02-04T20:03:48+10:30",
+      "doneAt": "2026-02-04T20:06:25+10:30"
     },
     {
       "id": "inbox-desk-green-light",
