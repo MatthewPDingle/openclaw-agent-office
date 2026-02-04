@@ -12,6 +12,12 @@ const inboxDesk = document.getElementById('inbox-desk');
 const inboxClose = document.getElementById('inbox-close');
 const inboxClear = document.getElementById('inbox-clear');
 
+const backlogCabinet = document.getElementById('backlog-cabinet');
+const backlogPanel = document.getElementById('backlog-panel');
+const backlogList = document.getElementById('backlog-list');
+const backlogMeta = document.getElementById('backlog-meta');
+const backlogClose = document.getElementById('backlog-close');
+
 const modal = document.getElementById('jrpg-modal');
 const modalTitle = document.getElementById('jrpg-title');
 const modalFrom = document.getElementById('jrpg-from');
@@ -628,7 +634,7 @@ function updateWhiteboard(stats = {}) {
   wbBar.dataset.level = level;
 }
 
-let currentBuildId = null;
+var currentBuildId = null;
 
 function channelToIcon(c = {}) {
   const name = (c.name || '').toLowerCase();
