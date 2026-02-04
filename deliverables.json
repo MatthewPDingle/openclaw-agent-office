@@ -206,6 +206,22 @@
       "createdAt": "2026-02-04T12:05:33+10:30",
       "summary": "",
       "body": "- Life bar tooltip now also attached to the avatar sprite (easier to hover) and includes numeric % + remaining tokens when available.\\n- Legend text updated to hint hover-for-% on context life.\\n- Updated latest screenshot."
+    },
+    {
+      "id": "note-65e1f2ab3f",
+      "title": "Inbox UX: Clear dismissed button",
+      "from": "subagent",
+      "createdAt": "2026-02-04T12:07:06+10:30",
+      "summary": "",
+      "body": "- Added 'Clear dismissed' button to Inbox panel to reset locally dismissed deliverables.\\n- Verified Inbox open/close still works.\\n- Updated latest screenshot."
+    },
+    {
+      "id": "note-d74c2f8151",
+      "title": "Label auto-hide: hover-safe",
+      "from": "subagent",
+      "createdAt": "2026-02-04T12:08:35+10:30",
+      "summary": "",
+      "body": "- Tweaked label collision hiding to never hide the currently hovered agent's label (more predictable while exploring crowded scenes).\\n- Updated latest screenshot."
     }
   ]
 }
