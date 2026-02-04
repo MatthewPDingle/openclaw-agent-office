@@ -208,6 +208,12 @@ function createAgentNode(agent) {
   badge.textContent = agent.role === 'cron' ? 'CRN' : (agent.role === 'main' ? 'MAIN' : 'SUB');
   sprite.appendChild(badge);
 
+  const napTag = document.createElement('div');
+  napTag.className = 'nap-tag';
+  napTag.textContent = 'NAP';
+  napTag.style.display = 'none';
+  sprite.appendChild(napTag);
+
   const label = document.createElement('div');
   label.className = 'label';
   const labelDot = document.createElement('span');
@@ -259,6 +265,7 @@ function createAgentNode(agent) {
   el._canvas = canvas;
   el._zzz = zzz;
   el._badge = badge;
+  el._napTag = napTag;
   el._lifeFill = lifeFill;
 
   el.addEventListener('click', () => {
@@ -296,6 +303,7 @@ function updateAgentNode(el, agent) {
   el._lifeFill.dataset.state = (needsNap ? 'nap' : (pct <= 15 ? 'warn' : 'ok'));
   el.dataset.nap = needsNap ? 'true' : 'false';
   if (el._zzz) el._zzz.style.display = needsNap ? 'block' : 'none';
+  if (el._napTag) el._napTag.style.display = needsNap ? 'grid' : 'none';
 
   const total = agent.compaction?.contextTotal ?? 0;
   const rem = agent.compaction?.remainingTokens ?? 0;

@@ -906,6 +906,27 @@ html, body {
   letter-spacing: 0.2px;
 }
 
+.nap-tag {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 34px;
+  height: 16px;
+  border-radius: 0;
+  background: rgba(182, 64, 68, 0.95);
+  border: 2px solid rgba(0,0,0,0.65);
+  box-shadow:
+    0 0 0 2px rgba(0,0,0,0.55),
+    inset 0 0 0 2px rgba(255, 241, 199, 0.10);
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fff1c7;
+  pointer-events: none;
+}
+
 .zzz {
   position: absolute;
   left: 50%;
