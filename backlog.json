@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "labels-auto-hide-smart",
+      "title": "Improve label auto-hide: keep selected visible; reduce jitter; add overlap avoidance",
+      "priority": 80,
+      "status": "todo",
+      "tags": ["ui", "agents"],
+      "notes": "Current label hiding helps but still crowds. Consider selection pin + gentle stagger."
+    },
+    {
+      "id": "nap-state-visual",
+      "title": "Make nap state obvious: Zzz bubble + dim sprite + NAP tag",
+      "priority": 75,
+      "status": "todo",
+      "tags": ["ui", "compaction"],
+      "notes": "When needsCompaction, agent goes to sofa. Add visual feedback."
+    },
+    {
+      "id": "life-bar-legend",
+      "title": "Add legend entry for context life bar + thresholds",
+      "priority": 60,
+      "status": "todo",
+      "tags": ["ui"],
+      "notes": "Explain that full = empty context; warn low = near full; red = nap/compaction."
+    },
+    {
+      "id": "inbox-ux-mark-read",
+      "title": "Inbox: mark-read vs dismiss; add counters for unread",
+      "priority": 55,
+      "status": "todo",
+      "tags": ["ui", "inbox"],
+      "notes": "We have dismiss + clear dismissed; consider a separate read/unread state stored in localStorage."
+    }
+  ]
+}
