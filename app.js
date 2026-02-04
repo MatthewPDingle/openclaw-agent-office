@@ -10,6 +10,7 @@ const inboxList = document.getElementById('inbox-list');
 const inboxPanel = document.getElementById('inbox-panel');
 const inboxDesk = document.getElementById('inbox-desk');
 const inboxClose = document.getElementById('inbox-close');
+const inboxClear = document.getElementById('inbox-clear');
 
 const modal = document.getElementById('jrpg-modal');
 const modalTitle = document.getElementById('jrpg-title');
@@ -477,6 +478,21 @@ function closeInbox() {
 
 if (inboxDesk) inboxDesk.addEventListener('click', openInbox);
 if (inboxClose) inboxClose.addEventListener('click', closeInbox);
+
+function clearDismissed() {
+  try {
+    localStorage.removeItem(DISMISSED_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+if (inboxClear) inboxClear.addEventListener('click', (e) => {
+  e.preventDefault();
+  clearDismissed();
+  // Re-render on next tick() since renderInbox uses the current state snapshot.
+  tick();
+});
 
 // keyboard shortcut: I to toggle inbox
 window.addEventListener('keydown', (e) => {
