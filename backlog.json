@@ -262,6 +262,24 @@
           "event": "add"
         }
       ]
+    },
+    {
+      "id": "subagents-go-home",
+      "title": "Stale subagents go home (off-screen) instead of lingering",
+      "priority": 76,
+      "status": "todo",
+      "tags": [
+        "ui",
+        "agents",
+        "collector"
+      ],
+      "notes": "Done = historical/idle subagent sessions beyond threshold are moved to an off-screen home zone or hidden; optional toggle to show them. Visual metaphor: they leave the office.",
+      "history": [
+        {
+          "at": "2026-02-04T18:25:28+10:30",
+          "event": "add"
+        }
+      ]
     }
   ]
 }
